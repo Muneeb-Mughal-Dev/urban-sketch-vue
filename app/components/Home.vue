@@ -69,7 +69,7 @@
                 let actionData = {
                     actionData: 'something'
                 };
-                this.startupModuleStartupAction(actionData)
+                let result = this.startupModuleStartupAction(actionData)
             },
             onMapReady(args) {
                 var _this = this
