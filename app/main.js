@@ -2,6 +2,8 @@ import Vue from 'nativescript-vue'
 import App from './components/App'
 import VueDevtools from 'nativescript-vue-devtools'
 
+import store from './share/store/index'
+
 if(TNS_ENV !== 'production') {
   Vue.use(VueDevtools)
 }
@@ -10,5 +12,6 @@ Vue.config.silent = (TNS_ENV === 'production')
 Vue.registerElement("Mapbox", () => require("nativescript-mapbox").MapboxView)
 
 new Vue({
-  render: h => h('frame', [h(App)])
+    store,
+    render: h => h('frame', [h(App)])
 }).$start()

@@ -1,6 +1,6 @@
 <template>
     <Page>
-        <ActionBar title="Urban Sketch"/>
+        <ActionBar :title="this.appTitle"/>
         <GridLayout>
             <Home> </Home>
         </GridLayout>
@@ -10,7 +10,20 @@
 <script>
     import * as utils from "utils/utils";
     import Home from "./Home";
+    import { mapState, mapGetters } from 'vuex'
+
     export default {
+        computed: {
+            ...mapGetters({
+                getUppercaseTitle: 'getAppTitleUppercase',
+                getStartupState: 'startupModule/getStartupState'
+            }),
+            ...mapState({
+                appTitle: state => state.applicationTitle,
+                // How to get state from namespaced module
+                startupModuleState: state => state.startupModule.startupModuleState
+            })
+        },
         components: {
             Home
         },
