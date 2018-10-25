@@ -17,7 +17,7 @@
 
 <script>
     import * as utils from "utils/utils";
-    import * as types from '../share/store/mutation-types'
+    import * as types from '../../share/store/mutation-types'
     import { mapActions, mapState } from 'vuex'
 
     export default {

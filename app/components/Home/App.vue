@@ -1,6 +1,6 @@
 <template>
     <Page>
-        <ActionBar :title="this.appTitle"/>
+        <CustomActionBar/>
         <GridLayout>
             <Home> </Home>
         </GridLayout>
@@ -10,6 +10,7 @@
 <script>
     import * as utils from "utils/utils";
     import Home from "./Home";
+    import CustomActionBar from '../ActionBar/CustomActionBar';
     import { mapState, mapGetters } from 'vuex'
 
     export default {
@@ -25,7 +26,8 @@
             })
         },
         components: {
-            Home
+            Home,
+            CustomActionBar
         },
         data () {
             return { };
