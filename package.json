@@ -23,6 +23,7 @@
     "nativescript-vue": "^2.0.0",
     "nativescript-vue-devtools": "^1.0.0",
     "tns-core-modules": "^4.2.0",
+    "vue-axios": "^2.1.4",
     "vuex": "^3.0.1"
   },
   "devDependencies": {

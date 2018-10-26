@@ -108,6 +108,7 @@ module.exports = env => {
             "http": false,
             "timers": false,
             "setImmediate": false,
+            "net": "empty",
             "fs": "empty",
             "__dirname": false,
         },
