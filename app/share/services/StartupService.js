@@ -1,12 +1,12 @@
-import { axiosApi, axiosAuthApi} from '../axios-config/axios-config'
+import { axiosApi, axiosAuthApi} from '../axios-config/axios-config';
 
 
-export default class StartupServices {
+export default class StartupService {
     constructor() {
 
     }
 
-    getApiExample(context, data) {
+    getApiExample() {
         return axiosAuthApi.get('todos/1')
             .then(response => {
                 // Call mutations or actions place here
@@ -15,10 +15,6 @@ export default class StartupServices {
                 // context.dispatch('someOtherAction', null, { root: true }) // -> 'someOtherAction'
                 console.log(response.data);
                 return response
-            })
-            .catch(errors => {
-                // Call show errors from root action
-                context.dispatch('showErrors', errors, { root: true })
-            })
+            });
     }
 }

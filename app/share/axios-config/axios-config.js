@@ -1,5 +1,5 @@
-import axios from 'axios'
-import Vue from 'vue'
+import axios from 'axios';
+import Vue from 'vue';
 
 let axiosApiTemp = axios.create({
     baseURL: `/api/` // Api base url place here
@@ -36,6 +36,6 @@ export var axiosApi = axiosApiTemp
 // Api for auth request
 export const axiosAuthApi = axios.create({
     // Testing base url
-    baseURL: 'https://jsonplaceholder.typicode.com/'
+    baseURL: 'https://o5oqd2192h.execute-api.us-east-1.amazonaws.com/dev/'
     // baseURL: `/api/` // Base Url place here
 })
