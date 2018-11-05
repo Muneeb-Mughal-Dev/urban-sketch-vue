@@ -1,32 +1,31 @@
-import {
-    getString,
-    setString
-} from 'tns-core-modules/application-settings';
-import User from '../models/User';
+import LocalStorage from '../../utils/local-storage'
 
-const currentUserKey = 'currentUser';
+const userIdKey = 'userId';
 
 export default class AuthService {
-    isLoggedIn() {
-        return !!getString(currentUserKey);
-    }
+  isLoggedIn() {
+    return LocalStorage.isKey(userIdKey);
+  }
 
-    /**
-     * return User
-     */
-    get currentUser() {
-        var user = JSON.parse(getString(currentUserKey));
-        return user;
-    }
+  /**
+   *
+   * @param {id} data
+   */
+  saveAuth(data) {
+    LocalStorage.set(userIdKey, data.id)
+  }
 
-    /**
-     * @param {User} data 
-     */
-    set currentUser(data) {
-        if (!!!data){
-            setString(currentUserKey, '');
-        } else {
-            setString(currentUserKey, JSON.stringify(data));
-        }
-    }
+  /**
+   * return id
+   */
+  getAuth() {
+    return LocalStorage.get(userIdKey);
+  }
+
+  /**
+   * return id
+   */
+  deleteAuth() {
+    return LocalStorage.remove(userIdKey);
+  }
 }

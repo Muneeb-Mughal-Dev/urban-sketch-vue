@@ -1,7 +1,8 @@
 import Vue from 'nativescript-vue'
-import Home from './components/Home/Home'
-import Profile from './components/Profile/Profile.vue'
-import Login from './components/Login/Login'
+import Home from './views/Home/Home'
+import Profile from './views/Profile/Profile.vue'
+import Login from './views/Login/Login'
+import Test from './views/Test/Test.vue'
 import VueDevtools from 'nativescript-vue-devtools'
 
 import store from './share/store/index'
@@ -19,7 +20,7 @@ Vue.registerElement("Mapbox", () => require("nativescript-mapbox").MapboxView)
 new Vue({
   store,
   render: h => {
-    console.log('is loggedIn ' + authService.isLoggedIn());
     return h('frame', [h(authService.isLoggedIn() ? Profile : Login)])
+    // return h('frame', [h(Test)])
   }
 }).$start()

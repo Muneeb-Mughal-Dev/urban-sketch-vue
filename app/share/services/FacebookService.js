@@ -6,8 +6,8 @@ import User from '../models/User';
 
 export default class FacebookService {
     /**
-     * 
-     * @param {string} accessToken 
+     *
+     * @param {string} accessToken
      * return User
      */
     getCurrentInfo(accessToken) {
@@ -25,7 +25,28 @@ export default class FacebookService {
                 user.imageUrl = data.picture ? data.picture.data.url : undefined;
                 user.fbAuthToken = accessToken;
 
-                return user;
+                return this.getPicture(data.id, 'large', accessToken)
+                    .then((responseGetPicture) => {
+                        user.imageUrl = responseGetPicture;
+                        return user;
+                    })
+            });
+    }
+
+    /**
+     *
+     * @param {string} facebookId
+     * @param {string} typePicture // large, normal, small, square
+     * @param {*} accessToken
+     */
+    getPicture(facebookId, typePicture, accessToken) {
+        return axiosApi.get(`https://graph.facebook.com/${facebookId}/picture?type=${typePicture}&redirect=false`, {
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                }
+            })
+            .then((response) => {
+                return response.data.data.url;
             });
     }
 }

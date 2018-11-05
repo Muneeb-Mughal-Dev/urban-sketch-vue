@@ -1,11 +1,11 @@
-import Vue from 'nativescript-vue'
+import Vue from 'vue'
 import Vuex from 'vuex'
 
-import { state } from './states/state-index'
-import { getters } from './getters/getter-index'
-import { mutations } from './mutations/mutation-index'
-import { actions } from './actions/action-index'
-import { modules } from './modules/modules-index'
+import state from './state'
+import getters from './getters'
+import mutations from './mutations'
+import actions from './actions'
+import modules from './modules'
 
 Vue.use(Vuex)
 

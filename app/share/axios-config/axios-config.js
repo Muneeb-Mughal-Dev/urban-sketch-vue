@@ -1,5 +1,4 @@
 import axios from 'axios';
-import Vue from 'vue';
 
 let axiosApiTemp = axios.create({
     baseURL: `/api/` // Api base url place here
