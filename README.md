@@ -1,19 +1,38 @@
-# Urban Sketch
+# urban-sketch
 
-> urban-sketch
+> A Vue.js project
 
-## Usage
+## Setup
 
 ``` bash
-# Install dependencies
+# install dependencies
 npm install
+```
 
-# Build for production
-tns build <platform> --bundle
+## Build Web
 
-# Build, watch for changes and debug the application
-tns debug <platform> --bundle
+``` bash
+# serve with hot reload at localhost:8080
+npm run dev
 
-# Build, watch for changes and run the application
-tns run <platform> --bundle
+# build for stage
+npm run build
+# build for production
+npm run build-prod
+```
+
+## Build Cordova
+
+``` bash
+# Install the cordova cli:
+npm install -g cordova
+
+# build for cordova
+npm run build-cordova
+
+#Add your desired platform:
+cordova platform add <ios | android>
+
+#Run the app
+npm run <ios | android>
 ```
