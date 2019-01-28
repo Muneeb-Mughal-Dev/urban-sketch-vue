@@ -17,6 +17,7 @@ import Util from './utils/util'
 import cLoader from './components/c-loader/cLoader.vue'
 import VueAnalytics from 'vue-analytics'
 import Layout from './layouts/Layout'
+import LayoutDefault from './layouts/LayoutDefault.vue'
 
 Vue.config.productionTip = false
 Vue.use(BootstrapVue)
@@ -28,6 +29,7 @@ Vue.use(VueAnalytics, {
   router
 })
 Vue.component('layout', Layout)
+Vue.component('LayoutDefault', LayoutDefault)
 Vue.component('v-select', vSelect)
 Vue.component('loader', cLoader)
 Vue.use(require('vue-moment'));

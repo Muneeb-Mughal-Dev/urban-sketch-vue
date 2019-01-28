@@ -169,7 +169,7 @@
 
       onBackState() {
         if (this.state == 2) {
-          window.location = "/#/tutorial/1";
+          window.location = "#/tutorial/1";
         } else if (this.state == 3) {
           window.location = "#/tutorial/2";
         } else {
@@ -179,7 +179,7 @@
 
       onNextState() {
         if (this.state == 1) {
-          window.location = "/#/tutorial/2";
+          window.location = "#/tutorial/2";
         } else if (this.state == 2) {
           window.location = "#/tutorial/3";
         } else {
@@ -202,7 +202,9 @@
             }
           })
           .then(result => {
-            window.location = "/#";
+            window.location = "#/";
+            window.location.reload(true);
+            // window.location.reload();
           })
           .catch(errors => {
             this.$Notification.error("Update current user", errors.message || errors);

@@ -52,6 +52,7 @@
                   .then(data => {
                     // this.getCurrentUser();
                     window.location = "#/";
+                    window.location.reload(true);
                   })
                   .catch(error => {
                     this.$Notification.error("Set Is Logged In", error.message || error);
