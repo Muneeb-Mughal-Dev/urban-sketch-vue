@@ -7,9 +7,11 @@
   "scripts": {
     "dev": "webpack-dev-server --inline --progress --config build/webpack.dev.conf.js",
     "start": "npm run dev",
-    "build": "NODE_ENV=staging node build/build.js",
-    "build-prod": "NODE_ENV=production node build/build.js",
-    "build-cordova": "NODE_ENV=cordova node build/build.js"
+    "build": "NODE_ENV=staging PLATFORM_ENV=web node build/build.js",
+    "build-prod": "NODE_ENV=production PLATFORM_ENV=web node build/build.js",
+    "build-cordova": "NODE_ENV=dev PLATFORM_ENV=cordova node build/build.js",
+    "build-cordova-stag": "NODE_ENV=staging PLATFORM_ENV=cordova node build/build.js",
+    "build-cordova-prod": "NODE_ENV=production PLATFORM_ENV=cordova node build/build.js"
   },
   "dependencies": {
     "axios": "^0.18.0",

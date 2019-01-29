@@ -27,8 +27,12 @@ npm run build-prod
 # Install the cordova cli:
 npm install -g cordova
 
-# build for cordova
+# build for cordova dev
 npm run build-cordova
+# build for cordova staging
+npm run build-cordova-stag
+# build for cordova production
+npm run build-cordova-prod
 
 #Add your desired platform:
 cordova platform add <ios | android>

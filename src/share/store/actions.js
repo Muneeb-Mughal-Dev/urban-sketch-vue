@@ -9,7 +9,7 @@ export default {
    * Global
    */
   handleResizeWindow(context, actionData) {
-    Logger.log(context.state.nodeEnv)
+    Logger.log(context.state.nodeEnv, context.state.platformEnv)
     var windowWidth = Util.getWidthWindow();
 
     let payload = {

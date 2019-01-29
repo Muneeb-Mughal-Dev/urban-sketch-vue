@@ -1,6 +1,7 @@
 export default {
   // configs env
   nodeEnv: process.env.NODE_ENV,
+  platformEnv: process.env.PLATFORM_ENV,
   applicationTitle: process.env.APP_NAME,
   mailSupport: process.env.MAIL_SUPPORT,
   mapboxAccessToken: process.env.MAPBOX.accessToken,

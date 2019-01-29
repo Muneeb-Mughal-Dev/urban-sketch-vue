@@ -6,14 +6,14 @@ const packageConfig = require('../package.json')
 
 var config = undefined
 
-if (process.env.NODE_ENV == 'cordova') {
+if (process.env.PLATFORM_ENV == 'cordova') {
   config = require('../config/index.cordova')
 } else {
   config = require('../config')
 }
 
 exports.assetsPath = function (_path) {
-  const assetsSubDirectory = process.env.NODE_ENV === 'development'
+  const assetsSubDirectory = process.env.NODE_ENV === 'dev'
     ? config.dev.assetsSubDirectory
     : config.build.assetsSubDirectory
 

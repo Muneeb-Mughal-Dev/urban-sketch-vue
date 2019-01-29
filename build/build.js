@@ -14,18 +14,21 @@ const webpack = require('webpack')
 var webpackConfig = undefined
 var config = undefined
 
-if (process.env.NODE_ENV == 'cordova') {
+if (process.env.PLATFORM_ENV == 'cordova') {
   config = require('../config/index.cordova')
-  webpackConfig = require('./webpack.cordova.conf')
-} else if (process.env.NODE_ENV == 'staging') {
-  config = require('../config')
-  webpackConfig = require('./webpack.stag.conf')
 } else {
   config = require('../config')
+}
+
+if (process.env.NODE_ENV == 'dev') {
+  webpackConfig = require('./webpack.dev.conf')
+} else if (process.env.NODE_ENV == 'staging') {
+  webpackConfig = require('./webpack.stag.conf')
+} else {
   webpackConfig = require('./webpack.prod.conf')
 }
 
-const spinner = ora(`building for ${process.env.NODE_ENV}...`)
+const spinner = ora(`building for ${process.env.NODE_ENV}...${process.env.PLATFORM_ENV}...`)
 spinner.start()
 
 rm(path.join(config.build.assetsRoot, config.build.assetsSubDirectory), err => {

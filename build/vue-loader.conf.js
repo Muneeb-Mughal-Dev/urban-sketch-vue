@@ -4,13 +4,13 @@ const utils = require('./utils')
 
 var config = undefined
 
-if (process.env.NODE_ENV == 'cordova') {
+if (process.env.PLATFORM_ENV == 'cordova') {
   config = require('../config/index.cordova')
 } else {
   config = require('../config')
 }
 
-const isProduction = process.env.NODE_ENV === 'development'
+const isProduction = process.env.NODE_ENV === 'dev'
 const sourceMapEnabled = isProduction
   ? config.dev.productionSourceMap
   : config.build.cssSourceMap

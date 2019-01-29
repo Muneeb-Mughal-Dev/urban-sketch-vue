@@ -2,7 +2,7 @@
 const path = require('path')
 const utils = require('./utils')
 const webpack = require('webpack')
-const config = require('../config')
+// const config = require('../config')
 const merge = require('webpack-merge')
 const baseWebpackConfig = require('./webpack.base.conf')
 const CopyWebpackPlugin = require('copy-webpack-plugin')
@@ -12,6 +12,14 @@ const OptimizeCSSPlugin = require('optimize-css-assets-webpack-plugin')
 const UglifyJsPlugin = require('uglifyjs-webpack-plugin')
 
 const env = require('../config/stag.env')
+
+var config = undefined
+
+if (process.env.PLATFORM_ENV == 'cordova') {
+  config = require('../config/index.cordova')
+} else {
+  config = require('../config')
+}
 
 const webpackConfig = merge(baseWebpackConfig, {
   module: {
