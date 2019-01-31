@@ -16,19 +16,27 @@ var config = undefined
 
 if (process.env.PLATFORM_ENV == 'cordova') {
   config = require('../config/index.cordova')
+
+  if (process.env.NODE_ENV == 'dev') {
+    webpackConfig = require('./webpack.dev.build.conf')
+  } else if (process.env.NODE_ENV == 'staging') {
+    webpackConfig = require('./webpack.stag.conf')
+  } else {
+    webpackConfig = require('./webpack.prod.conf')
+  }
 } else {
   config = require('../config')
+
+  if (process.env.NODE_ENV == 'dev') {
+    webpackConfig = require('./webpack.dev.conf')
+  } else if (process.env.NODE_ENV == 'staging') {
+    webpackConfig = require('./webpack.stag.conf')
+  } else {
+    webpackConfig = require('./webpack.prod.conf')
+  }
 }
 
-if (process.env.NODE_ENV == 'dev') {
-  webpackConfig = require('./webpack.dev.conf')
-} else if (process.env.NODE_ENV == 'staging') {
-  webpackConfig = require('./webpack.stag.conf')
-} else {
-  webpackConfig = require('./webpack.prod.conf')
-}
-
-const spinner = ora(`building for ${process.env.NODE_ENV}...${process.env.PLATFORM_ENV}...`)
+const spinner = ora(`building for ${process.env.NODE_ENV}... ${process.env.PLATFORM_ENV}...`)
 spinner.start()
 
 rm(path.join(config.build.assetsRoot, config.build.assetsSubDirectory), err => {

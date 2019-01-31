@@ -39,6 +39,7 @@ module.exports = {
   build: {
     // Template for index.html
     index: path.resolve(__dirname, '../www/index.html'),
+    filename: 'index.cordova.html',
 
     // Paths
     assetsRoot: path.resolve(__dirname, '../www'),

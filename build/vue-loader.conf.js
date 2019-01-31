@@ -10,7 +10,7 @@ if (process.env.PLATFORM_ENV == 'cordova') {
   config = require('../config')
 }
 
-const isProduction = process.env.NODE_ENV === 'dev'
+const isProduction = process.env.NODE_ENV === 'dev' && process.env.PLATFORM_ENV !== 'cordova'
 const sourceMapEnabled = isProduction
   ? config.dev.productionSourceMap
   : config.build.cssSourceMap

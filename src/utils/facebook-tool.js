@@ -97,7 +97,7 @@ var OpenFB = (function () {
 const FacebookTool = {
   login() {
     return new Promise((resolve, reject) => {
-      if (process.env.NODE_ENV === 'cordova') {
+      if (process.env.PLATFORM_ENV === 'cordova') {
         OpenFB.login(
           (response) => {
             if (response.status === 'connected') {
@@ -122,7 +122,7 @@ const FacebookTool = {
 
   logout() {
     return new Promise((resolve, reject) => {
-      if (process.env.NODE_ENV === 'cordova') {
+      if (process.env.PLATFORM_ENV === 'cordova') {
         OpenFB.logout(
           () => {
             return resolve(response)

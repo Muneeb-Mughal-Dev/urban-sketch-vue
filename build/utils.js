@@ -13,7 +13,7 @@ if (process.env.PLATFORM_ENV == 'cordova') {
 }
 
 exports.assetsPath = function (_path) {
-  const assetsSubDirectory = process.env.NODE_ENV === 'dev'
+  const assetsSubDirectory = process.env.NODE_ENV === 'dev' && process.env.PLATFORM_ENV !== 'cordova'
     ? config.dev.assetsSubDirectory
     : config.build.assetsSubDirectory
 

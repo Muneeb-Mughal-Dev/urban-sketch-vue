@@ -120,8 +120,8 @@ html {
   margin: 0;
   padding: 0;
   color: #505050;
-  padding-top: constant(safe-area-inset-top);
-  padding-top: env(safe-area-inset-top);
+  /* padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top); */
 }
 
 #app .btn-secondary.focus, #app .btn-secondary:focus {
