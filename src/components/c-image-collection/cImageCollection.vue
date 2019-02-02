@@ -4,7 +4,7 @@
       <a class="btn btn-sm btn-close" @click="closeImageCollection">
         <i class="fas fa-times tc-green"></i>
       </a>
-      <c-carousel-pin-full-width :pinInfo="pinSelected" :isPinFavourited="isPinFavourited" @addLike="addLike" @addFavourite="addFavourite"></c-carousel-pin-full-width>
+      <c-carousel-pin-full-width :pinInfo="pinSelected" :isPinFavourited="isPinFavourited" @addLike="addLike" @addFavourite="addFavourite" @goToProfile="goToProfile"></c-carousel-pin-full-width>
     </nav>
 
     <nav class="sidebar-wrapper" :class="nameLeftSlider === 'imageCollection' ? 'active' : ''" v-else>
@@ -179,10 +179,10 @@
             el: null
           })
           .then(data => {
-            // this.setLeftSliderName({
-            //   name: ''
-            // })
-            this.backLeftSlider()
+            this.setLeftSliderName({
+              name: ''
+            })
+            // this.backLeftSlider()
           })
           .catch(error => {
             this.$Notification.warn('Select pin', error.message || error);
@@ -301,7 +301,13 @@
     watch: {
       pinSelected: function(newVal, oldVal) {
         if (newVal.id) {
-          this.onCheckPinFavourited(newVal.id)
+          this.onCheckPinFavourited(newVal.id);
+          this.$ga.event({
+            eventCategory: 'ImageCollection',
+            eventAction: 'click',
+            eventLabel: newVal.id,
+            eventValue: 1
+          })
         }
       }
     }
@@ -386,8 +392,9 @@
   .btn-upload2 {
     background-image: url("../../../static/images/upload-2.svg");
     background-repeat: no-repeat;
-    display: inline;
+    display: inline-block;
     background-position: center;
+    padding: 0.7rem;
   }
 
   #section-image-collection-mobile {

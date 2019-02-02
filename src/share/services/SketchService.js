@@ -15,7 +15,7 @@ export default class SketchService extends BackendService {
     sketch.latitude = data.latitude;
     sketch.createdAt = data.created_at;
     sketch.updatedAt = data.updated_at;
-    sketch.user = !!!users || users.length == 0 ?  {} : UserService.convertUser(users[0]);
+    sketch.user = !!!users || users.length == 0 ?  {} : UserService.convertUserForSketch(users[0]);
     sketch.comments = [];
     sketch.favourites = [];
     sketch.likes = [];

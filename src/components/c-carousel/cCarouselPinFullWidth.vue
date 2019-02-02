@@ -27,7 +27,7 @@
               <div class="card-carousel-cards">
                 <div class="card-carousel--card" v-for="(item, index) in pinInfo.sketches" :key="index">
                   <div class="card-carousel--card--header float-r fs-xs tc-green">
-                    @{{ item.name }}
+                    <a class="tc-green" @click="goToProfile(item.user.id)">@{{item.user.name}}</a>
                   </div>
                   <a :href="`#/sidePanel/${item.id}`">
                     <div class="img-carousel" :style="`background-image: url(${item.url});`"></div>
@@ -110,6 +110,10 @@
       addFavourite(pinId) {
         this.$emit("addFavourite", pinId);
       },
+
+      goToProfile(name) {
+        this.$emit("goToProfile", name);
+      }
     }
   };
 </script>
@@ -288,9 +292,10 @@
   .btn-upload2 {
     background-image: url("../../../static/images/upload-2.svg");
     background-repeat: no-repeat;
-    display: inline;
+    display: inline-block;
     background-position: center;
     background-size: 80%;
+    padding: 0.7rem;
   }
 
   .btn-eye {

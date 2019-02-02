@@ -33,7 +33,7 @@
                   <div class="header-title-left">
                     <h3 class="mt-4">{{sketch.name}}</h3>
                     <p class="lead">
-                      <a class="tc-green fs-sm">@{{sketch.user.name}}</a>
+                      <a class="tc-green fs-sm" @click="goToProfile(sketch.user.id)">@{{sketch.user.name}}</a>
                     </p>
                   </div>
                 </div>
@@ -359,6 +359,10 @@
         } else if (event.which == 39) {
           this.goToNextSketch(-1);
         }
+      },
+
+      goToProfile(userId) {
+        window.location = `#/profile/${userId}`;
       }
     },
 

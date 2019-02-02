@@ -27,6 +27,21 @@ export default class UserService extends BackendService {
     return user;
   }
 
+  convertUserForSketch(data, sketches = [], followerCount, followingCount) {
+    var user = new User();
+    user.id = data.user_id;
+    user.name = data.name;
+    user.email = data.email;
+    user.website = data.website;
+    user.insta_handle = data.insta_handle;
+    user.bio = data.bio;
+    user.imageUrl = data.image_url;
+    user.fbAuthToken = data.fb_auth_token;
+    user.tutorialSeen = data.tutorial_seen ? 1 : 0;
+
+    return user;
+  }
+
   /**
    *
    * @param {User} item
