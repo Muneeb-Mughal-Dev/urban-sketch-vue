@@ -1,5 +1,5 @@
 <template>
-  <layout name="LayoutDefault">
+  <layout name="LayoutMap">
     <c-update-current-profile></c-update-current-profile>
   </layout>
 </template>

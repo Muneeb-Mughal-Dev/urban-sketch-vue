@@ -1,11 +1,17 @@
 import BackendService from './BackendService';
 import User from '../models/User';
-import {SketchService} from '.'
+import {
+  SketchService
+} from '.'
 
- // const sketchService = new SketchService();
+// const sketchService = new SketchService();
 
 export default class UserService extends BackendService {
   convertUser(data, sketches = [], followerCount, followingCount) {
+    if (!!!data.id) {
+      return null;
+    }
+
     var user = new User();
     user.id = data.id;
     user.name = data.name;
@@ -111,6 +117,36 @@ export default class UserService extends BackendService {
         .catch(error => {
           return reject(error);
         });
+    })
+  }
+
+  /**
+   *
+   * @param {User} item
+   * return results
+   */
+  addOrUpdate(item) {
+    return new Promise((resolve, reject) => {
+      this.get(item.id)
+        .then(userGet => {
+          if (userGet) {
+            this.update(userGet)
+              .then(dataUpdate => {
+                return resolve(dataUpdate);
+              })
+              .catch(error => {
+                return reject(error);
+              });
+          } else {
+            this.add(item)
+              .then(dataAdd => {
+                return resolve(dataAdd);
+              })
+              .catch(error => {
+                return reject(error);
+              });
+          }
+        })
     })
   }
 }
