@@ -68,22 +68,7 @@
     created() {
       this.handleResizeWindow();
       // this.getCurrentLocation();
-
-      this.startup()
-        .then(data => {
-          this.getCurrentUser()
-            .then(data => {
-              if(!data.tutorialSeen) {
-                window.location = "#/tutorial/1";
-              }
-            })
-            .catch(error => {
-              // do nothing
-            });;
-        })
-        .catch(error => {
-          // do nothing
-        });
+      this.onRefresh();
     },
     computed: {
       ...mapState({
@@ -99,6 +84,30 @@
         getCurrentUser: "authModule/getCurrentUser",
         getCurrentLocation: "getCurrentLocation"
       }),
+
+      onRefresh() {
+        this.startup()
+          .then(data => {
+            this.getCurrentUser()
+              .then(data => {
+                if(!data.tutorialSeen) {
+                  window.location = "#/tutorial/1";
+                  // window.location.reload(true);
+                }
+              })
+              .catch(error => {
+                // do nothing
+              });;
+          })
+          .catch(error => {
+            // do nothing
+          });
+      }
+    },
+    watch: {
+      // '$route' (to, from) {
+      //   this.onRefresh();
+      // }
     }
   };
 </script>

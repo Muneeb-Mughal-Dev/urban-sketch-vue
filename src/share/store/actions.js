@@ -96,6 +96,37 @@ export default {
       return resolve(map);
     });
   },
+  // actionData = { searchString }
+  mapSearch(context, actionData) {
+    context.commit({
+      type: types.BEGIN_LOADING
+    });
+
+    return new Promise((resolve, reject) => {
+      MapTool.search(context.state.mapboxAccessToken, actionData.searchString)
+        .then((data) => {
+          context.commit({
+            type: types.STOP_LOADING
+          });
+
+          return resolve(data);
+        })
+        .catch(error => {
+          context.commit({
+            type: types.STOP_LOADING
+          });
+
+          return reject(error);
+        });
+    })
+  },
+  // actionData = { map, location: [lng,lat] }
+  mapFlyTo(context, actionData) {
+    return new Promise((resolve, reject) => {
+      MapTool.flyTo(actionData.map, actionData.location);
+      return resolve();
+    })
+  },
   // actionData = { map, marker: {name,class,location,event} }
   addMapMarker(context, actionData) {
     return new Promise((resolve, reject) => {

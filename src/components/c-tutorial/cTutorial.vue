@@ -203,7 +203,7 @@
           })
           .then(result => {
             window.location = "#/";
-            window.location.reload(true);
+            // window.location.reload(true);
           })
           .catch(errors => {
             this.$Notification.error("Update current user", errors.message || errors);

@@ -2,6 +2,8 @@ import mapboxgl from 'mapbox-gl'
 import MapboxGeocoder from 'mapbox-gl-geocoder';
 import 'mapbox-gl-geocoder/dist/mapbox-gl-geocoder.css';
 
+const urlSearch = 'https://api.mapbox.com/geocoding/v5/mapbox.places/';
+
 const MapTool = {
   /**
    *
@@ -20,6 +22,93 @@ const MapTool = {
     }
 
     return map;
+  },
+
+  /**
+   *
+   * @param {*} accessToken
+   * @param {*} searchString
+   * return list object: {
+            "id": "locality.8590904765747387",
+            "type": "Feature",
+            "place_type": [
+                "locality"
+            ],
+            "relevance": 1,
+            "properties": {
+                "wikidata": "Q1022913"
+            },
+            "text": "Haizhu Qu",
+            "place_name": "Haizhu Qu, Guangzhou Shi, Guangdong, China",
+            "matching_text": "Haizhu",
+            "matching_place_name": "Haizhu, Guangzhou Shi, Guangdong, China",
+            "bbox": [
+                113.236784,
+                23.045154,
+                113.414922,
+                23.1167
+            ],
+            "center": [
+                113.26606,
+                23.09876
+            ],
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    113.26606,
+                    23.09876
+                ]
+            },
+            "context": [
+                {
+                    "id": "place.10664098433323280",
+                    "wikidata": "Q16572",
+                    "text": "Guangzhou Shi"
+                },
+                {
+                    "id": "region.13986790090334100",
+                    "short_code": "CN-44",
+                    "wikidata": "Q15175",
+                    "text": "Guangdong"
+                },
+                {
+                    "id": "country.17713928879157440",
+                    "short_code": "cn",
+                    "wikidata": "Q148",
+                    "text": "China"
+                }
+            ]
+        }
+   */
+  search(accessToken, searchString) {
+    return new Promise((resolve, reject) => {
+      var url = `${urlSearch}${searchString}.json?access_token=${accessToken}`
+      fetch(url)
+        .then(function(response) {
+          if (!response.ok) {
+            throw Error(response.statusText);
+          }
+          // Read the response as json.
+          return response.json();
+        })
+        .then(function(responseAsJson) {
+          return resolve(responseAsJson.features);
+        })
+        .catch(function(error) {
+          return reject(error);
+        });
+    })
+  },
+
+  /**
+   *
+   * @param {map object} map
+   * @param {[lng, lat]} location
+   */
+  flyTo(map, location) {
+    map.flyTo({
+      center: location
+    });
   },
 
   /**

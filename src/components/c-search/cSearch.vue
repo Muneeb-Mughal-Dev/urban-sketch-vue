@@ -59,6 +59,16 @@
                         </span>
                     </div>
                   </div>
+                  <div v-else-if="tag.type === 'map'" @click="goToMapFly(tag)">
+                    <i :class="'icon fas icon-' + tag.type" ></i>
+                    <span class="name">{{tag.name}}</span>
+                    <div class="float-r">
+                      <span>Fly to map</span>
+                      <span class="tc-green fw-bold ml-3">
+                          <i class="fas fa-times"></i>
+                        </span>
+                    </div>
+                  </div>
                   <div v-else>
                     <span>{{tag.name}}</span>
                   </div>
@@ -119,6 +129,13 @@
       <span>Go to pin</span>
     </div>
   </div>
+  <div class="search-select full-width" v-else-if="option.type === 'map'"  @click="goToMapFly(option)">
+    <i :class="'icon fas icon-' + option.type"></i>
+    <span class="name">{{ option.name }}</span>
+    <div class="goto">
+      <span>Fly to map</span>
+    </div>
+  </div>
   <div class="search-select full-width" v-else>
     <i :class="'icon fas icon-' + option.type"></i> {{ option.name }}
     <div class="goto">
@@ -129,7 +146,8 @@
 
 <template slot="selected-option" slot-scope="option">
   <div class="search-select selected">
-    <i :class="'fas ' + option.type"></i> {{ option.name}}
+    <i :class="'fas ' + option.type"></i>
+    <span class="name">{{ option.name }}</span>
   </div>
 </template>
         </v-select>
@@ -202,7 +220,8 @@
         classMarkerNormal: state => state.classMarkerNormal,
         classMarkerSelected: state => state.classMarkerSelected,
         classMarkerCurrent: state => state.classMarkerCurrent,
-        elPinSelected: state => state.pinModule.elPinSelected
+        elPinSelected: state => state.pinModule.elPinSelected,
+        homeMap: state => state.homeMap,
       })
     },
     methods: {
@@ -217,7 +236,8 @@
         clearHomeMarkers: "clearHomeMarkers",
         setSearchPageTags: "setSearchPageTags",
         triggerClickMarkerByName: "triggerClickMarkerByName",
-        goToWebsite: 'goToWebsite'
+        goToWebsite: 'goToWebsite',
+        mapFlyTo: 'mapFlyTo'
       }),
 
       goToWebsite() {
@@ -283,6 +303,18 @@
 
       goToSidePanel(data) {
         window.location = `#/sidePanel/${data.id}`;
+      },
+
+      goToMapFly(data) {
+        if (this.isMobileSize) {
+          window.location = `#/?lng=${data.metadata.center[0]}&lat=${data.metadata.center[1]}`;
+        } else {
+          this.mapFlyTo({
+            map: this.homeMap,
+            location: data.metadata.center
+          })
+        }
+
       },
 
       queryPin() {
@@ -506,6 +538,16 @@
     font-size: 1rem;
     color: #ACACAC;
     font-weight: bold;
+  }
+
+  #section-search-mobile .list-group-item .name {
+    max-width: 180px;
+    overflow: hidden;
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   @media (max-width: 575.98px) {

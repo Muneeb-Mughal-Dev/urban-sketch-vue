@@ -35,7 +35,7 @@ export default class UserService extends BackendService {
 
   convertUserForSketch(data, sketches = [], followerCount, followingCount) {
     var user = new User();
-    user.id = data.user_id;
+    user.id = data.user_id ? data.user_id : data.id;
     user.name = data.name;
     user.email = data.email;
     user.website = data.website;
