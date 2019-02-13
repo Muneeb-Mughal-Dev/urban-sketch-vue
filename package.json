@@ -1,0 +1,25 @@
+{
+  "name": "dashboard-urban-sketch",
+  "version": "1.0.0",
+  "description": "My bedazzling Nuxt.js project",
+  "author": "tampm",
+  "private": true,
+  "scripts": {
+    "dev": "nuxt",
+    "build": "nuxt build",
+    "start": "nuxt start",
+    "generate": "nuxt generate"
+  },
+  "dependencies": {
+    "bootstrap-vue": "^2.0.0-rc.11",
+    "cross-env": "^5.2.0",
+    "font-awesome": "^4.7.0",
+    "node-sass": "^4.11.0",
+    "nuxt": "^2.4.0",
+    "sass-loader": "^7.1.0",
+    "simple-line-icons": "^2.4.1"
+  },
+  "devDependencies": {
+    "nodemon": "^1.18.9"
+  }
+}
