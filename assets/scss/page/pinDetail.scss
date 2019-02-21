@@ -1,7 +1,9 @@
 #pinDetail {
-  .img-thumbnail {
-    padding: 0.1rem;
-    max-width: 5rem;
+  table {
+    .img-thumbnail {
+      padding: 0.1rem;
+      height: 3rem;
+    }
   }
 
   #map {

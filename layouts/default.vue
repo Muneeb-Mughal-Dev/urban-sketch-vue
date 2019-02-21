@@ -31,7 +31,7 @@
     },
     head () {
       return {
-        title: this.$t('layout.SEO.title')
+        title: this.$t('global.SEO.title')
       }
     },
     data() {

@@ -1,6 +1,25 @@
 <template>
   <div id="userDetail" class="animated fadeIn">
     <b-row>
+      <b-col sm="6" lg="3">
+        <b-card no-body class="bg-primary">
+          <b-card-body class="pb-0">
+            <h4 class="mb-0">{{userDetail.sketches && userDetail.sketches.length}}</h4>
+            <p>Total sketches</p>
+          </b-card-body>
+        </b-card>
+      </b-col>
+      <b-col sm="6" lg="3">
+        <b-card no-body class="bg-warning">
+          <b-card-body class="pb-0">
+            <h4 class="mb-0">{{userDetail.followers && userDetail.followers.length}}</h4>
+            <p>Total followers</p>
+          </b-card-body>
+        </b-card>
+      </b-col>
+    </b-row>
+
+    <b-row>
       <b-col md="5">
         <b-card>
           <div slot="header">
@@ -10,7 +29,7 @@
             <b-col sm="12">
               <b-row>
                 <b-col sm="12" class="ta-center pb-2">
-                  <b-img thumbnail fluid :src="userDetail.imageUrl" />
+                  <b-img thumbnail fluid :src="userDetail.imageUrl" class="user-avatar"/>
                 </b-col>
               </b-row>
             </b-col>
@@ -92,13 +111,33 @@
 
     <b-row>
       <b-col lg="12">
-        <c-table caption="<i class='fa fa-align-justify'></i> List Follower"
+        <c-table caption="<i class='fa fa-align-justify'></i> User Followers"
          :items="userDetail.followers" :slots="followerFields" :fields="followerFields">
           <template slot="name" slot-scope="row">
             <b-link :to="`/users/${row.data.item.id}`">{{row.data.item.name}}</b-link>
           </template>
           <template slot="imageUrl" slot-scope="row">
             <b-img thumbnail fluid :src="row.data.item.imageUrl" />
+          </template>
+        </c-table>
+      </b-col>
+    </b-row>
+
+    <b-row>
+      <b-col lg="12">
+        <c-table caption="<i class='fa fa-align-justify'></i> User Sketches"
+         :items="userDetail.sketches" :slots="sketchFields" :fields="sketchFields">
+          <template slot="action" slot-scope="row">
+            <b-link :to="`/sketches/${row.data.item.id}`">View detail</b-link>
+          </template>
+          <template slot="createdAt" slot-scope="row">
+            {{row.data.item.createdAt | moment("from", "now")}}
+          </template>
+          <template slot="thumbnail" slot-scope="row">
+            <b-img thumbnail fluid :src="row.data.item.url" />
+          </template>
+          <template slot="artistName" slot-scope="row">
+            {{row.data.item.user.name}}
           </template>
         </c-table>
       </b-col>
@@ -133,6 +172,37 @@
             customRender: true
           }
         ],
+        sketchFields: [
+          {
+            key: 'action',
+            label: this.$t('global.TABLE.action'),
+            sortable: false,
+            customRender: true
+          },
+          {
+            key: 'thumbnail',
+            sortable: false,
+            label: this.$t('sketch.LABELS.thumbnail'),
+            customRender: true
+          },
+          {
+            key: 'name',
+            label: this.$t('sketch.LABELS.name'),
+            sortable: false
+          },
+          {
+            key: 'createdAt',
+            sortable: false,
+            label: this.$t('sketch.LABELS.createdAt'),
+            customRender: true
+          },
+          {
+            key: 'artistName',
+            sortable: false,
+            label: this.$t('sketch.LABELS.artistName'),
+            customRender: true
+          }
+        ]
       }
     },
     async mounted() {

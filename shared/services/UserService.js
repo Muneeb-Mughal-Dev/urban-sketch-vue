@@ -15,7 +15,7 @@ export default class UserService extends BackendService {
     user.email = data.email;
     user.createdAt = data.created_at;
     user.website = data.website;
-    user.insta_handle = data.insta_handle;
+    user.instaHandle = data.insta_handle;
     user.bio = data.bio;
     user.imageUrl = data.image_url;
     user.fbAuthToken = data.fb_auth_token;
@@ -76,7 +76,6 @@ export default class UserService extends BackendService {
       result = this.convertUser(data.user_info[0], data.sketches, data.followers, data.follower_count, data.following_count);
     }
 
-    console.log(result)
     return result;
   }
 }

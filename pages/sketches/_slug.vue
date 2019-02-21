@@ -1,6 +1,32 @@
 <template>
   <div id="sketchDetail" class="animated fadeIn">
     <b-row>
+      <b-col sm="6" lg="3">
+        <b-card no-body class="bg-primary">
+          <b-card-body class="pb-0">
+            <h4 class="mb-0">{{sketchDetail.likes && sketchDetail.likes.length}}</h4>
+            <p>Total likes</p>
+          </b-card-body>
+        </b-card>
+      </b-col>
+      <b-col sm="6" lg="3">
+        <b-card no-body class="bg-warning">
+          <b-card-body class="pb-0">
+            <h4 class="mb-0">{{sketchDetail.comments && sketchDetail.comments.length}}</h4>
+            <p>Total comments</p>
+          </b-card-body>
+        </b-card>
+      </b-col>
+      <b-col sm="6" lg="3">
+        <b-card no-body class="bg-danger">
+          <b-card-body class="pb-0">
+            <h4 class="mb-0">{{sketchDetail.favourites && sketchDetail.favourites.length}}</h4>
+            <p>Total favourites</p>
+          </b-card-body>
+        </b-card>
+      </b-col>
+    </b-row>
+    <b-row>
       <b-col md="5">
         <b-card>
           <div slot="header">
@@ -10,10 +36,10 @@
             <b-col sm="12">
               <b-row>
                 <b-col sm="12" class="ta-center pb-2">
-                  <b-img thumbnail fluid :src="sketchDetail.url" />
+                  <b-img thumbnail fluid :src="sketchDetail.url" class="img-sketch"/>
                 </b-col>
                 <b-col sm="12" class="ta-center pb-2">
-                  <b-button variant="success" class="btn-square">Download</b-button>
+                  <a class="btn btn-square btn-success" target="_blank" :href="sketchDetail.url">Download</a>
                 </b-col>
               </b-row>
 
@@ -94,7 +120,7 @@
 
     <b-row>
       <b-col lg="12">
-        <c-table caption="<i class='fa fa-align-justify'></i> List Like"
+        <c-table caption="<i class='fa fa-align-justify'></i> Sketch Likes"
          :items="sketchDetail.likes" :slots="likeFields" :fields="likeFields">
           <template slot="userId" slot-scope="row">
             <b-link :to="`/users/${row.data.item.userId}`">View profile</b-link>
@@ -108,7 +134,7 @@
 
     <b-row>
       <b-col lg="12">
-        <c-table caption="<i class='fa fa-align-justify'></i> List Comment"
+        <c-table caption="<i class='fa fa-align-justify'></i> Sketch Comments"
          :items="sketchDetail.comments" :slots="commentFields" :fields="commentFields">
           <template slot="userId" slot-scope="row">
             <b-link :to="`/users/${row.data.item.userId}`">View profile</b-link>
@@ -122,7 +148,7 @@
 
     <b-row>
       <b-col lg="12">
-        <c-table caption="<i class='fa fa-align-justify'></i> List Favourite"
+        <c-table caption="<i class='fa fa-align-justify'></i> Sketch Favourites"
          :items="sketchDetail.favourites" :slots="favouriteFields" :fields="favouriteFields">
           <template slot="userId" slot-scope="row">
             <b-link :to="`/users/${row.data.item.userId}`">View profile</b-link>

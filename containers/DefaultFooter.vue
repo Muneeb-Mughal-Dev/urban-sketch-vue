@@ -1,8 +1,8 @@
 <template>
   <footer class="app-footer">
     <div>
-      <a :href="$t('layout.SEO.website')">{{$t('layout.SEO.title')}}</a>
-      <span class="ml-1">&copy; {{$t('layout.FOOTER.copyright')}}</span>
+      <a :href="$t('global.SEO.website')">{{$t('global.SEO.title')}}</a>
+      <span class="ml-1">&copy; {{$t('global.FOOTER.copyright')}}</span>
     </div>
   </footer>
 </template>

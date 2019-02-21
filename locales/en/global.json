@@ -8,5 +8,8 @@
   },
   "FOOTER": {
     "copyright": "All Rights Reserved."
+  },
+  "TABLE": {
+    "action": "ACTION"
   }
 }
