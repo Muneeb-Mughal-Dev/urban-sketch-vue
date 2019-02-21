@@ -1,6 +1,4 @@
-# dashboard-urban-sketch
-
-> My bedazzling Nuxt.js project
+# Dashboard Urban Sketch
 
 ## Build Setup
 
@@ -15,8 +13,10 @@ $ npm run dev
 $ npm run build
 $ npm start
 
-# generate static project
+# generate static project for stage
 $ npm run generate
+# generate static project for production
+$ npm run generate-prod
 ```
 
 For detailed explanation on how things work, checkout [Nuxt.js docs](https://nuxtjs.org).

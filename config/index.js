@@ -7,17 +7,17 @@ Object.defineProperty(exports, '__esModule', {
 exports.default = {
   getConfig: function getConfig(ENV) {
     var PROD_CONFIG = {
-      NAME_BUILD: 'prod',
+      NAME_BUILD: 'Urban Sketch - Product',
       API_BASE_URL: 'https://snbrw5fvs0.execute-api.us-east-1.amazonaws.com/prod/'
     }
 
     var STAGING_CONFIG = {
-      NAME_BUILD: 'stag',
+      NAME_BUILD: 'Urban Sketch - Staging',
       API_BASE_URL: 'https://o5oqd2192h.execute-api.us-east-1.amazonaws.com/dev/'
     }
 
     var DEV_CONFIG = {
-      NAME_BUILD: 'dev',
+      NAME_BUILD: 'Urban Sketch - Dev',
       API_BASE_URL: 'https://o5oqd2192h.execute-api.us-east-1.amazonaws.com/dev/'
     }
 

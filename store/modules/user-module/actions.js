@@ -5,6 +5,7 @@ import {
 
 export default {
   async getAll(context, actionData = {}) {
+    context.commit({type: types.BEGIN_LOADING}, {root: true});
     let users = await UserService.getAll();
 
     let payload = {
@@ -13,9 +14,11 @@ export default {
     };
 
     context.commit(payload);
+    context.commit({type: types.STOP_LOADING}, {root: true});
   },
 
   async getDetail(context, actionData = {}) {
+    context.commit({type: types.BEGIN_LOADING}, {root: true});
     let user = await UserService.getUserById(actionData.userId);
     let payload = {
       type: types.SET_DETAIL_USER,
@@ -23,5 +26,6 @@ export default {
     };
 
     context.commit(payload);
+    context.commit({type: types.STOP_LOADING}, {root: true});
   },
 }

@@ -1,11 +1,12 @@
 <template>
   <div class="app">
+    <Loading :loading="isLoading"/>
     <DefaultHeader fixed/>
     <div class="app-body">
       <DefaultSidebar fixed/>
       <main class="main">
         <div class="container-fluid">
-          <nuxt :class="'container-page page-' + $route.name"/>
+          <nuxt :class="'container-page page-' + $route.name" />
         </div>
       </main>
     </div>
@@ -14,8 +15,15 @@
 </template>
 
 <script>
-  import { cBreadcrumb } from '~/components'
   import {
+    mapState,
+    mapActions
+  } from "vuex";
+  import {
+    cBreadcrumb
+  } from '~/components'
+  import {
+    Loading,
     DefaultHeader,
     DefaultFooter,
     DefaultSidebar
@@ -24,21 +32,24 @@
   export default {
     name: 'full',
     components: {
+      Loading,
       cBreadcrumb,
       DefaultHeader,
       DefaultFooter,
       DefaultSidebar
     },
-    head () {
+    head() {
       return {
         title: this.$t('global.SEO.title')
       }
     },
     data() {
-      return {
-      }
+      return {}
     },
     computed: {
-    }
+      ...mapState({
+        isLoading: state => state.isLoading
+      })
+    },
   }
 </script>
