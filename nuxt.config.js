@@ -1,8 +1,8 @@
 const pkg = require('./package')
-
+const CONFIG = require('./config').default.getConfig(process.env.NODE_ENV)
 
 module.exports = {
-  mode: 'universal',
+  mode: 'spa',
   server: {
     port: 8000,
   },
@@ -10,14 +10,14 @@ module.exports = {
   ** Headers of the page
   */
   head: {
-    title: 'Dashboard Urban Sketch',
+    title: CONFIG.NAME_BUILD,
     meta: [
       { charset: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { hid: 'description', name: 'description', content: pkg.description }
     ],
     link: [
-      { rel: 'icon', type: 'image/x-icon', href: '/img/logo.png' }
+      { rel: 'icon', type: 'image/x-icon', href: '/images/logo.png' }
     ]
   },
 
@@ -37,21 +37,35 @@ module.exports = {
     /* Import Bootstrap Vue Styles */
     '~/node_modules/bootstrap-vue/dist/bootstrap-vue.css',
     /* Import Core SCSS */
-    { src: '~/assets/scss/style.scss', lang: 'scss' }
+    { src: '~/assets/scss/main.scss', lang: 'scss' }
   ],
 
   /*
   ** Plugins to load before mounting the App
   */
   plugins: [
+    '~/plugins/axios.js',
+    '~/plugins/vue-moment'
   ],
 
   /*
   ** Nuxt.js modules
   */
   modules: [
-    'bootstrap-vue/nuxt'
+    'bootstrap-vue/nuxt',
+    '@nuxtjs/axios',
+    ['nuxt-i18n', {
+			locales: CONFIG.locales,
+      defaultLocale: 'en',
+      vueI18n: {
+				fallbackLocale: 'en'
+			},
+			lazy: true,
+			langDir: 'locales/'
+		}],
   ],
+
+  axios: { baseURL: CONFIG.API_BASE_URL },
 
   /*
   ** Build configuration

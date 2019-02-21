@@ -1,45 +1,44 @@
 <template>
   <div class="app">
-    <AppHeader/>
+    <DefaultHeader fixed/>
     <div class="app-body">
-      <Sidebar :navItems="nav"/>
+      <DefaultSidebar fixed/>
       <main class="main">
-        <breadcrumb :list="list"/>
         <div class="container-fluid">
-          <nuxt />
+          <nuxt :class="'container-page page-' + $route.name"/>
         </div>
       </main>
-      <!-- <AppAside/> -->
     </div>
-    <!-- <AppFooter/> -->
+    <DefaultFooter/>
   </div>
 </template>
 
 <script>
-import nav from './menu'
-import { Header as AppHeader, Sidebar, Aside as AppAside, Footer as AppFooter, Breadcrumb } from '~/components/'
+  import { cBreadcrumb } from '~/components'
+  import {
+    DefaultHeader,
+    DefaultFooter,
+    DefaultSidebar
+  } from '~/containers'
 
-export default {
-  name: 'full',
-  components: {
-    AppHeader,
-    Sidebar,
-    AppAside,
-    AppFooter,
-    Breadcrumb
-  },
-  data () {
-    return {
-      nav: nav.items
-    }
-  },
-  computed: {
-    name () {
-      return this.$route.name
+  export default {
+    name: 'full',
+    components: {
+      cBreadcrumb,
+      DefaultHeader,
+      DefaultFooter,
+      DefaultSidebar
     },
-    list () {
-      return this.$route.matched
+    head () {
+      return {
+        title: this.$t('layout.SEO.title')
+      }
+    },
+    data() {
+      return {
+      }
+    },
+    computed: {
     }
   }
-}
 </script>

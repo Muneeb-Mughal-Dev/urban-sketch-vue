@@ -1,4 +1,4 @@
-.app-header.navbar {
+.app-header {
   position: relative;
   flex-direction: row;
   height: $navbar-height;
@@ -8,17 +8,19 @@
   @include borders($navbar-border);
 
   .navbar-brand {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: $navbar-brand-width;
     height: $navbar-height;
-    padding: $navbar-padding-y $navbar-padding-x;
+    padding: 0;
     margin-right: 0;
     background-color: $navbar-brand-bg;
-    background-image: $navbar-brand-logo;
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: $navbar-brand-logo-size;
     @include borders($navbar-brand-border);
+
+    .navbar-brand-minimized {
+      display: none;
+    }
   }
 
   .navbar-toggler {
@@ -43,7 +45,7 @@
   .nav-item {
     position: relative;
     min-width: 50px;
-    margin: 0 !important;
+    margin: 0;
     text-align: center;
 
     button {
@@ -81,13 +83,13 @@
   }
 }
 
-.navbar-brand {
-  color: $navbar-active-color;
-
-  @include hover-focus {
-    color: $navbar-active-color;
-  }
-}
+// .navbar-brand {
+//   color: $navbar-active-color;
+//
+//   @include hover-focus {
+//     color: $navbar-active-color;
+//   }
+// }
 
 .navbar-nav {
   .nav-link {
@@ -109,18 +111,24 @@
 }
 
 .navbar-divider {
-  background-color: rgba(0,0,0,.075);
+  background-color: rgba(0, 0, 0, .075);
 }
 
 @include media-breakpoint-up(lg) {
   .brand-minimized {
-    .app-header.navbar {
+    .app-header {
       .navbar-brand {
         width: $navbar-brand-minimized-width;
         background-color: $navbar-brand-minimized-bg;
-        background-image: $navbar-brand-minimized-logo;
-        background-size: $navbar-brand-minimized-logo-size;
         @include borders($navbar-brand-minimized-border);
+
+        .navbar-brand-full {
+          display: none;
+        }
+
+        .navbar-brand-minimized {
+          display: block;
+        }
       }
     }
   }

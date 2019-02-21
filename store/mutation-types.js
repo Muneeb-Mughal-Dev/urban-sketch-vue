@@ -1,0 +1,10 @@
+export const BEGIN_LOADING = 'BEGIN_LOADING';
+
+export const SET_LIST_PIN = 'SET_LIST_PIN';
+export const SET_DETAIL_PIN = 'SET_DETAIL_PIN';
+
+export const SET_LIST_SKETCH = 'SET_LIST_SKETCH';
+export const SET_DETAIL_SKETCH = 'SET_DETAIL_SKETCH';
+
+export const SET_LIST_USER = 'SET_LIST_USER';
+export const SET_DETAIL_USER = 'SET_DETAIL_USER';

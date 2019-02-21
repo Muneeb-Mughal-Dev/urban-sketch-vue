@@ -1,0 +1,12 @@
+{
+  "LABELS": {
+    "id": "Id",
+    "name": "Name",
+    "createdAt": "Created At",
+    "thumbnail": "Thumbnail",
+    "artistName": "Artist Name",
+    "description": "Description",
+    "userId": "User Id",
+    "username": "Username"
+  }
+}

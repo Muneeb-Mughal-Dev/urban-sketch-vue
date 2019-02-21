@@ -1,0 +1,11 @@
+{
+  "LABELS": {
+    "id": "Id",
+    "name": "Name",
+    "createdAt": "Created At",
+    "countSketches": "Count Sketches",
+    "address": "Address",
+    "lng": "Longitude",
+    "lat": "Latitude"
+  }
+}

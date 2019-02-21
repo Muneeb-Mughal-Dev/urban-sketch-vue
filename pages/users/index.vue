@@ -9,18 +9,18 @@
 </template>
 
 <script>
-import {cTable} from '~/components/'
-
-export default {
-  name: 'users',
-  components: {
+  import {
     cTable
-  },
-  data: function () {
-    return {
-    }
-  },
-  methods: {
+  } from '~/components'
+
+  export default {
+    name: 'users',
+    components: {
+      cTable
+    },
+    data: function() {
+      return {}
+    },
+    methods: {}
   }
-}
 </script>

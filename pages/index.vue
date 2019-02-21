@@ -1,6 +1,6 @@
 <template>
   <div class="animated fadeIn">
-    Dashboard
+    dashboard
   </div>
 </template>
 
@@ -11,11 +11,9 @@ export default {
   },
   data: function () {
     return {
-
     }
   },
   methods: {
-
   }
 }
 </script>

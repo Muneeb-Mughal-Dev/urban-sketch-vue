@@ -1,0 +1,47 @@
+'use strict'
+
+Object.defineProperty(exports, '__esModule', {
+  value: true
+})
+
+exports.default = {
+  getConfig: function getConfig(ENV) {
+    var PROD_CONFIG = {
+      NAME_BUILD: 'prod',
+      API_BASE_URL: 'https://snbrw5fvs0.execute-api.us-east-1.amazonaws.com/prod/'
+    }
+
+    var STAGING_CONFIG = {
+      NAME_BUILD: 'stag',
+      API_BASE_URL: 'https://o5oqd2192h.execute-api.us-east-1.amazonaws.com/dev/'
+    }
+
+    var DEV_CONFIG = {
+      NAME_BUILD: 'dev',
+      API_BASE_URL: 'https://o5oqd2192h.execute-api.us-east-1.amazonaws.com/dev/'
+    }
+
+    var CONFIG = void 0
+
+    switch (ENV) {
+      case 'production':
+        CONFIG = PROD_CONFIG;
+        break
+      case 'staging':
+        CONFIG = STAGING_CONFIG;
+        break
+      default:
+        CONFIG = DEV_CONFIG;
+        break
+    }
+
+    CONFIG.locales = [{
+      code: 'en',
+      name: 'ENG',
+      iso: 'en-US',
+      file: 'en-US.js'
+    }]
+
+    return CONFIG
+  }
+}

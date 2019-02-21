@@ -1,19 +1,13 @@
-import Aside from './Aside.vue'
-import Breadcrumb from './Breadcrumb.vue'
-import Callout from './Callout.vue'
-import Footer from './Footer.vue'
-import Header from './Header/Header.vue'
-import Sidebar from './Sidebar/Sidebar.vue'
-import Switch from './Switch.vue'
-import cTable from './cTable.vue'
+import cSwitch from './cSwitch'
+import cTable from './cTable'
+import cBreadcrumb from './cBreadcrumb.vue'
+import cCallout from './cCallout.vue'
+import cDropdown from './cDropdown.vue'
 
 export {
-  Aside,
-  Breadcrumb,
-  Callout,
-  Footer,
-  Header,
-  Sidebar,
-  Switch,
-  cTable
+  cSwitch,
+  cTable,
+  cBreadcrumb,
+  cCallout,
+  cDropdown
 }
