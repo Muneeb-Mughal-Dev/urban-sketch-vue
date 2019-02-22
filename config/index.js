@@ -4,8 +4,10 @@ Object.defineProperty(exports, '__esModule', {
   value: true
 })
 
+const ENV = process.env.NODE_ENV;
+
 exports.default = {
-  getConfig: function getConfig(ENV) {
+  getConfig: function getConfig() {
     var PROD_CONFIG = {
       NAME_BUILD: 'Urban Sketch - Product',
       API_BASE_URL: 'https://snbrw5fvs0.execute-api.us-east-1.amazonaws.com/prod/'

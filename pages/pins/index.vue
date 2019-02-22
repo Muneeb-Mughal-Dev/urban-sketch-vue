@@ -49,17 +49,17 @@
           {
             key: 'name',
             label: this.$t('pin.LABELS.name'),
-            sortable: false
+            sortable: true
           },
           {
             key: 'createdAt',
-            sortable: false,
+            sortable: true,
             label: this.$t('pin.LABELS.createdAt'),
             customRender: true
           },
           {
             key: 'countSketches',
-            sortable: false,
+            sortable: true,
             label: this.$t('pin.LABELS.countSketches'),
           },
           {

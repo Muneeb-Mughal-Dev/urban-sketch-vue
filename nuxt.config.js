@@ -1,5 +1,5 @@
 const pkg = require('./package')
-const CONFIG = require('./config').default.getConfig(process.env.NODE_ENV)
+const CONFIG = require('./config').default.getConfig()
 
 module.exports = {
   mode: 'spa',

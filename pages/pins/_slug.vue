@@ -136,17 +136,17 @@
           {
             key: 'name',
             label: this.$t('sketch.LABELS.name'),
-            sortable: false
+            sortable: true
           },
           {
             key: 'createdAt',
-            sortable: false,
+            sortable: true,
             label: this.$t('sketch.LABELS.createdAt'),
             customRender: true
           },
           {
             key: 'artistName',
-            sortable: false,
+            sortable: true,
             label: this.$t('sketch.LABELS.artistName'),
             customRender: true
           }

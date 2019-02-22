@@ -100,7 +100,16 @@
                   <label>{{$t('sketch.LABELS.userId')}}</label>
                 </b-col>
                 <b-col sm="8">
-                  <b-form-input id="userId" size="sm" type="text" placeholder="UserId" :value="sketchDetail.user && sketchDetail.user.id" disabled/>
+                  <span v-if="sketchDetail.user" class="form-control form-control-sm user-id">
+                    <b-link :to="`/users/${sketchDetail.user.id}`">
+                      {{ sketchDetail.user.id}}
+                      <i class='fa fa-external-link'></i>
+                    </b-link>
+                  </span>
+                  <span v-else>
+                    N/A
+                  </span>
+
                 </b-col>
               </b-row>
 
