@@ -82,7 +82,10 @@ export default class UserService extends BackendService {
       this.axiosAuthApi.get(`user/${id}`)
         .then(response => {
           var data = response.data.results;
-          var user = this.convertUser(data.user_info[0], data.sketches, data.follower_count, data.following_count);
+          var user = null;
+          if (data.user_info && data.user_info.length) {
+            user = this.convertUser(data.user_info[0], data.sketches, data.follower_count, data.following_count);
+          }
 
           return resolve(user);
         })
@@ -147,6 +150,9 @@ export default class UserService extends BackendService {
               });
           }
         })
+        .catch(error => {
+          return reject(error);
+        });
     })
   }
 }

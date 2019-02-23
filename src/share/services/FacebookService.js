@@ -34,6 +34,9 @@ export default class FacebookService {
             .catch(error => {
               return reject(error);
             })
+        })
+        .catch(error => {
+          return reject(error);
         });
     })
   }
