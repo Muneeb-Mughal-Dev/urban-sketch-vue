@@ -12,7 +12,7 @@ const OptimizeCSSPlugin = require('optimize-css-assets-webpack-plugin')
 const UglifyJsPlugin = require('uglifyjs-webpack-plugin')
 
 const env = require('../config/prod.env')
-
+env.PLATFORM_ENV = `"${process.env.PLATFORM_ENV}"`
 var config = undefined
 
 if (process.env.PLATFORM_ENV == 'cordova') {
