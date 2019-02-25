@@ -61,7 +61,6 @@ export default class PinService extends BackendService {
             result = this.convertPin(data[0].pin_info, data, data[0]);
             result.isPinFavourited = data[0].is_pin_favourited;
           }
-
           return resolve(result);
         })
         .catch(error => {

@@ -176,7 +176,6 @@ export default {
     let currentUser = actionData.currentUser;
 
     return new Promise((resolve, reject) => {
-      console.log(currentUser);
       UserService.update(currentUser)
         .then(result => {
           AuthService.saveAuth({

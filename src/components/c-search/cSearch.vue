@@ -104,8 +104,8 @@
     </nav>
 
     <nav id="section-search-desktop" :class="'bg-yellow ' + (isShowTag ? 'full-width' : '')" v-else>
-      <div class="search-container p-t-18 p-r-25 p-l-25">
-        <v-select label="id" :filterable="false" :options="searchResults" @search="onSearch" placeholder="Enter your search">
+      <div class="search-container p-t-18 p-r-25 p-l-25" @keydown.enter.prevent="onSearchenter">
+        <v-select label="id" ref="selectSearch" :clearSearchOnSelect="false" :filterable="false" :options="searchResults" @search="onSearch" placeholder="Enter your search">
           <template slot="no-options">
                 <span class="fw-bold fs-3x">No results</span>
 </template>
@@ -266,6 +266,14 @@
         if (this.tags.length === 0) {
           this.isShowTag = false;
         }
+      },
+
+      onSearchenter() {
+        var search = this.$refs.selectSearch.search;
+        var loading = this.$refs.selectSearch.toggleLoading;
+        this.searchResults = [];
+        loading(true);
+        this.search(loading, search, this);
       },
 
       onSearch(search, loading) {
