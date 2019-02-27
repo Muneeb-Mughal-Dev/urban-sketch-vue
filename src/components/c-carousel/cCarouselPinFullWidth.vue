@@ -33,28 +33,32 @@
                     <div class="img-carousel" :style="`background-image: url(${item.url});`"></div>
                   </a>
 
-                  <div class="card-carousel--card--footer float-r mt-1">
-                    <div class="comment">
-                      <a :href="`#/sidePanel/${item.id}`" class="tc-blue">
-                              {{item.comments.length}} <i class="fas fa-comment-alt tc-blue"></i>
-                            </a>
+                  <div class="card-carousel--card--footer mt-1">
+                    <div class="sketch-name">
+                      <a @click="goToProfile(item.user.id)">{{item.name}}</a>
                     </div>
-                    <div class="like" v-if="!isLoggedIn">
-                      <a class="tc-red pl-1">
-                              {{item.likes.length}} <i class="fas fa-heart tc-red"></i>
-                            </a>
+                    <div class="sketch-more">
+                      <div class="comment">
+                        <a :href="`#/sidePanel/${item.id}`" class="tc-blue">
+                                {{item.comments.length}} <i class="fas fa-comment-alt tc-blue"></i>
+                              </a>
+                      </div>
+                      <div class="like" v-if="!isLoggedIn">
+                        <a class="tc-red pl-1">
+                                {{item.likes.length}} <i class="fas fa-heart tc-red"></i>
+                              </a>
+                      </div>
+                      <div class="like" v-else-if="isLiked(item.likes)">
+                        <a class="tc-red pl-1" @click="addLike(item.id, 0)" alt="Unlike">
+                                {{item.likes.length}} <i class="fas fa-heart tc-red"></i>
+                              </a>
+                      </div>
+                      <div class="like" v-else>
+                        <a class="tc-gray" @click="addLike(item.id, 1)" alt="Like">
+                                {{item.likes.length}} <i class="fas fa-heart"></i>
+                              </a>
+                      </div>
                     </div>
-                    <div class="like" v-else-if="isLiked(item.likes)">
-                      <a class="tc-red pl-1" @click="addLike(item.id, 0)" alt="Unlike">
-                              {{item.likes.length}} <i class="fas fa-heart tc-red"></i>
-                            </a>
-                    </div>
-                    <div class="like" v-else>
-                      <a class="tc-gray" @click="addLike(item.id, 1)" alt="Like">
-                              {{item.likes.length}} <i class="fas fa-heart"></i>
-                            </a>
-                    </div>
-
                   </div>
                 </div>
               </div>
@@ -300,5 +304,16 @@
 
   .btn-eye {
     padding-right: 0;
+  }
+
+  .sketch-name {
+    width: 55%;
+    float: left;
+    padding-left: .3rem;
+  }
+
+  .sketch-more {
+    width: 45%;
+    float: right;
   }
 </style>

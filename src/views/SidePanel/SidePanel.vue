@@ -31,7 +31,9 @@
               <div class="row header-title">
                 <div class="width-60">
                   <div class="header-title-left">
-                    <h3 class="mt-4">{{sketch.name}}</h3>
+                    <h3 class="mt-4">
+                      <a @click="goToProfile(sketch.user.id)">{{sketch.name}}</a>
+                    </h3>
                     <p class="lead">
                       <a class="tc-green fs-sm" @click="goToProfile(sketch.user.id)">@{{sketch.user.name}}</a>
                     </p>
