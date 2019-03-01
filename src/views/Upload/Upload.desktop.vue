@@ -23,7 +23,7 @@
                 <div class="form-group select-area" :hidden="urlFileUpload">
                   <b-form-file id="inputFileUpload" v-model="fileUpload" class="mt-3" plain accept="image/*" @change="onFileUploadChange" data-title="Drag and drop images here"></b-form-file>
                   <div class="row mt-5">
-                    <div class="col-md-4 offset-md-4">
+                    <div class="col-lg-4 offset-lg-4 col-md-6 offset-md-3">
                       <button type="button" class="btn btn-primary btn-block btn-choose" onclick="document.getElementById('inputFileUpload').click()">Choose file</button>
                     </div>
                   </div>
@@ -460,5 +460,11 @@
   .div-moal-action {
     margin-top: 2rem;
     margin-bottom: 2rem;
+  }
+
+  @media (min-width: 768px) and (max-width: 991.98px)  {
+    .btn-post-artwork {
+      width: 70%;
+    }
   }
 </style>

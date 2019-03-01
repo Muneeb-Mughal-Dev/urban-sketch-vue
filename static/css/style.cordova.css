@@ -14,18 +14,54 @@
   background-image: url('../../static/images/search.svg');
 }
 
+.statusbar-overlay {
+  padding-top: 20px;
+  background: #FFF;
+}
+
+#section-search-mobile {
+  margin-top: 20px;
+}
+
+/* iphone 3 */
+@media only screen and (min-device-width: 320px) and (max-device-height: 480px) and (-webkit-device-pixel-ratio: 1) {}
+
+/* iphone 4 */
+@media only screen and (min-device-width: 320px) and (max-device-height: 480px) and (-webkit-device-pixel-ratio: 2) {}
+
+/* iphone 5 */
+@media only screen and (min-device-width: 320px) and (max-device-height: 568px) and (-webkit-device-pixel-ratio: 2) {}
+
 /* iphone 6, 6s, 7, 8 */
-@media only screen and (min-device-width: 375px) and (max-device-height: 667px) and (-webkit-device-pixel-ratio: 2) {
+@media only screen and (min-device-width: 375px) and (max-device-height: 667px) and (-webkit-device-pixel-ratio: 2) {}
+
+/* iphone 6+, 6s+, 7+, 8+ */
+@media only screen and (min-device-width: 414px) and (max-device-height: 736px) and (-webkit-device-pixel-ratio: 3) {}
+
+/* iphone X */
+@media only screen and (min-device-width: 375px) and (max-device-height: 812px) and (-webkit-device-pixel-ratio: 3) {
   #section-search-mobile {
-    height: auto !important;
-    padding: 1.5rem 1rem .5rem 1rem !important;
+    margin-top: 0px;
   }
 }
 
-/* iphone 6+, 6s+, 7+, 8+ */
-@media only screen and (min-device-width: 414px) and (max-device-height: 736px) and (-webkit-device-pixel-ratio: 3) {
+/* iphone XR */
+@media only screen and (min-device-width : 414px) and (max-device-height : 896px) and (-webkit-device-pixel-ratio : 2) {
   #section-search-mobile {
-    height: auto !important;
-    padding: 1.5rem 1rem .5rem 1rem !important;
+    margin-top: 0px;
+  }
+}
+
+/* iphone XS */
+@media only screen and (min-device-width : 375px) and (max-device-height : 812px) and (-webkit-device-pixel-ratio : 3) {
+  #section-search-mobile {
+    margin-top: 0px;
+  }
+}
+
+/* iphone XS Max */
+@media only screen and (min-device-width : 414px) and (max-device-height : 896px) and (-webkit-device-pixel-ratio : 3) {
+  #section-search-mobile {
+    margin-top: 0px;
   }
 }

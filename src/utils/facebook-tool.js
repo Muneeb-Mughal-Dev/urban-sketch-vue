@@ -122,22 +122,15 @@ const FacebookTool = {
 
   logout() {
     return new Promise((resolve, reject) => {
-      if (process.env.PLATFORM_ENV === 'cordova') {
-        OpenFB.logout(
-          () => {
-            return resolve(response)
+      FB.getLoginStatus(response => {
+        if (response && response.status === "connected") {
+          FB.logout(function (response) {
+            return resolve('Logout success!')
           });
-      } else {
-        FB.getLoginStatus(response => {
-          if (response && response.status === "connected") {
-            FB.logout(function (response) {
-              return resolve('Logout success!')
-            });
-          } else {
-            return reject('User not yet login')
-          }
-        });
-      }
+        } else {
+          return reject('User not yet login')
+        }
+      });
     })
   },
 }

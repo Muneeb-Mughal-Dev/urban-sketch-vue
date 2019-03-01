@@ -34,15 +34,19 @@
 .fs-1x {
   font-size: 0.25rem;
 }
+
 .fs-2x {
   font-size: 0.5rem;
 }
+
 .fs-3x {
   font-size: 0.75rem;
 }
+
 .fs-4x {
   font-size: 1rem;
 }
+
 .fs-5x {
   font-size: 1.25rem;
 }
@@ -122,7 +126,8 @@ html {
   color: #505050;
 }
 
-#app .btn-secondary.focus, #app .btn-secondary:focus {
+#app .btn-secondary.focus,
+#app .btn-secondary:focus {
   box-shadow: none;
 }
 
@@ -710,20 +715,25 @@ search component
   border: none;
   border-radius: 0;
 }
+
 #app .modal-header {
   padding: .5rem 1rem 0 0;
   border: none;
 }
+
 #app button.close {
   color: #487629;
   opacity: 1
 }
+
 #app .modal-body {
   padding: .5rem;
 }
+
 #app .modal-md .modal-body {
   padding: .5rem 2rem;
 }
+
 #app .modal-footer {
   justify-content: center;
   padding: 0 0 1rem 0;
@@ -765,6 +775,7 @@ search component
   #app .modal-dialog {
     margin: 70px 15px auto 15px !important;
   }
+
   .container-side-panel .img-fluid {
     max-width: 100%;
   }
@@ -780,7 +791,19 @@ search component
   }
 }
 
-@media (min-width: 768px) and (max-width: 991.98px) {}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .mapboxgl-ctrl-geocoder .geocoder-icon-search {
+    top: 5px !important;
+  }
+
+  .mapboxgl-ctrl-geocoder input[type='text'] {
+    height: 30px !important;
+  }
+
+  .mapboxgl-ctrl-geocoder {
+    min-width: 200px !important;
+  }
+}
 
 @media (min-width: 992px) and (max-width: 1199.98px) {}
 
