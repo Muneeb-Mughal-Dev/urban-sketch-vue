@@ -485,7 +485,7 @@
   }
 
   #section-search-mobile {
-    margin: 2rem 1rem;
+    padding: 2rem 1rem;
   }
 
   #section-search-mobile .section-footer {

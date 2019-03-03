@@ -1,127 +1,129 @@
 <template>
-  <section section-upload-mobile class="full-size-window">
-    <c-header-mobile :title="title" @headerBackEvent="headerBackEvent"></c-header-mobile>
+  <layout name="LayoutDefault">
+    <section section-upload-mobile class="full-size-window">
+      <c-header-mobile :title="title" @headerBackEvent="headerBackEvent"></c-header-mobile>
 
-    <div class="container div-update">
-      <div class="row full-height-window">
+      <div class="container div-update">
+        <div class="row full-height-window">
 
-        <div class="col-sm-12 div-update-step1" :class="step == 1 ? 'active' : ''">
-          <div class="row">
-            <div id='map'>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-sm-12">
-              <div class="form-group pt-3" @click="changeStep(3)">
-                <input type="text" name="tags" class="form-control" placeholder="Update tags" disabled>
+          <div class="col-sm-12 div-update-step1" :class="step == 1 ? 'active' : ''">
+            <div class="row">
+              <div id='map'>
               </div>
             </div>
-            <div class="col-sm-12 div-footer">
-              <div class="row">
-                <div class="col-sm-12 pb-3">
-                  <div class="row">
-                    <div class="col-sm-6" v-for="tag in tagsSelected" :key="tag">
-                      <b-button class="tag-item">
-                        <i class="icon fas icon-tag"></i>
-                        # {{ tag }}
-                        <b-badge class="tag-item-close" @click="removeTag(tag)">
-                          <i class="fas fa-times"></i>
-                        </b-badge>
-                      </b-button>
+            <div class="row">
+              <div class="col-sm-12">
+                <div class="form-group pt-3" @click="changeStep(3)">
+                  <input type="text" name="tags" class="form-control" placeholder="Update tags" disabled>
+                </div>
+              </div>
+              <div class="col-sm-12 div-footer">
+                <div class="row">
+                  <div class="col-sm-12 pb-3">
+                    <div class="row">
+                      <div class="col-sm-6" v-for="tag in tagsSelected" :key="tag">
+                        <b-button class="tag-item">
+                          <i class="icon fas icon-tag"></i>
+                          # {{ tag }}
+                          <b-badge class="tag-item-close" @click="removeTag(tag)">
+                            <i class="fas fa-times"></i>
+                          </b-badge>
+                        </b-button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-12">
+                    <button type="button" class="float-r btn btn-md btn-primary btn-block btn-post-artwork" @click="changeStep(2)">NEXT PAGE</button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="col-sm-12 div-update-step2" :class="step == 2 ? 'active' : ''">
+            <div class="row">
+              <div class="col-sm-12 mt-3">
+                <div class="row div-">
+                  <div class="col-sm-10 div-select-image">
+                    <div id="preview" class="form-group" :hidden="!urlFileUpload">
+                      <img :src="urlFileUpload" />
+                    </div>
+                    <div class="form-group select-area bg-gray" :hidden="urlFileUpload">
+                      <b-form-file id="inputFileUpload" v-model="fileUpload" plain accept="image/*" @change="onFileUploadChange" data-title="Select image"></b-form-file>
+                    </div>
+                  </div>
+                  <div class="col-sm-2 div-state-image">
+                    <div class="form-group">
+                      <a @click="changeStateFileUpload('edit')" class="tc-green">
+                        <i class="fas fa-sync-alt"></i>
+                      </a>
                     </div>
                   </div>
                 </div>
-                <div class="col-sm-12">
-                  <button type="button" class="float-r btn btn-md btn-primary btn-block btn-post-artwork" @click="changeStep(2)">NEXT PAGE</button>
+
+                <div class="form-group">
+                  <input type="text" name="title" class="form-control" id="title" placeholder="Title your art" v-model="sketchName">
+                </div>
+                <div class="form-group">
+                  <input type="text" name="pinName" class="form-control" id="pinName" placeholder="What is the name of the location" v-model="pinName">
+                </div>
+                <div class="form-group">
+                  <input type="text" name="tags" class="form-control tc-green" id="tags" :value="convertTagsToString()" disabled>
                 </div>
               </div>
             </div>
-
+            <div class="row">
+              <div class="col-sm-12 div-footer">
+                <div class="row">
+                  <div class="col-sm-12">
+                    <div class="float-r tc-green fs-sm mt-4 mb-4">
+                      <span class="tc-gray fs-xs mr-3">Share to your social media</span>
+                      <i class="socicon socicon-facebook mr-2"></i>
+                      <i class="socicon socicon-twitter mr-2"></i>
+                      <i class="socicon socicon-instagram"></i>
+                    </div>
+                  </div>
+                  <div class="col-sm-12">
+                    <button type="button" class="float-r btn btn-md btn-primary btn-block btn-post-artwork" @click="updateArtwork">UPLOAD ART</button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+
+          <div class="col-sm-12 div-select-tag" :class="step == 3 ? 'active' : ''">
+            <div class="row">
+              <div class="col-sm-6" v-for="tag in tags" :key="tag">
+                <b-button class="tag-item" :select="idTagSelected(tag)" @click="selectTag">
+                  {{ tag }}
+                </b-button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-12 div-footer">
+                <div class="row">
+                  <div class="col-sm-12">
+                    <div class="form-create-tag form-group">
+                      <input type="text" class="form-control" placeholder="Enter tag" v-model="tagNew">
+                    </div>
+                    <button type="button" class="btn btn-create-tag" @click="addTag(tagNew)"></button>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-sm-12">
+                    <button type="button" class="float-r btn btn-md btn-primary btn-block btn-post-artwork" @click="pressSelectTag">SELECT TAGS</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
-
-        <div class="col-sm-12 div-update-step2" :class="step == 2 ? 'active' : ''">
-          <div class="row">
-            <div class="col-sm-12 mt-3">
-              <div class="row div-">
-                <div class="col-sm-10 div-select-image">
-                  <div id="preview" class="form-group" :hidden="!urlFileUpload">
-                    <img :src="urlFileUpload" />
-                  </div>
-                  <div class="form-group select-area bg-gray" :hidden="urlFileUpload">
-                    <b-form-file id="inputFileUpload" v-model="fileUpload" plain accept="image/*" @change="onFileUploadChange" data-title="Select image"></b-form-file>
-                  </div>
-                </div>
-                <div class="col-sm-2 div-state-image">
-                  <div class="form-group">
-                    <a @click="changeStateFileUpload('edit')" class="tc-green">
-                      <i class="fas fa-sync-alt"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <input type="text" name="title" class="form-control" id="title" placeholder="Title your art" v-model="sketchName">
-              </div>
-              <div class="form-group">
-                <input type="text" name="pinName" class="form-control" id="pinName" placeholder="What is the name of the location" v-model="pinName">
-              </div>
-              <div class="form-group">
-                <input type="text" name="tags" class="form-control tc-green" id="tags" :value="convertTagsToString()" disabled>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-sm-12 div-footer">
-              <div class="row">
-                <div class="col-sm-12">
-                  <div class="float-r tc-green fs-sm mt-4 mb-4">
-                    <span class="tc-gray fs-xs mr-3">Share to your social media</span>
-                    <i class="socicon socicon-facebook mr-2"></i>
-                    <i class="socicon socicon-twitter mr-2"></i>
-                    <i class="socicon socicon-instagram"></i>
-                  </div>
-                </div>
-                <div class="col-sm-12">
-                  <button type="button" class="float-r btn btn-md btn-primary btn-block btn-post-artwork" @click="updateArtwork">UPLOAD ART</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-         <div class="col-sm-12 div-select-tag" :class="step == 3 ? 'active' : ''">
-          <div class="row">
-            <div class="col-sm-6" v-for="tag in tags" :key="tag">
-              <b-button class="tag-item" :select="idTagSelected(tag)" @click="selectTag">
-                {{ tag }}
-              </b-button>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-sm-12 div-footer">
-              <div class="row">
-                <div class="col-sm-12">
-                  <div class="form-create-tag form-group">
-                    <input type="text" class="form-control" placeholder="Enter tag" v-model="tagNew">
-                  </div>
-                  <button type="button" class="btn btn-create-tag" @click="addTag(tagNew)"></button>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-sm-12">
-                  <button type="button" class="float-r btn btn-md btn-primary btn-block btn-post-artwork" @click="pressSelectTag">SELECT TAGS</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
-    </div>
 
-  </section>
+    </section>
+  </layout>
 </template>
 
 <script>

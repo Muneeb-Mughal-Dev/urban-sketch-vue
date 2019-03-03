@@ -1,8 +1,10 @@
 <template>
-  <section section-followers-mobile class="full-size-window">
-    <c-header-mobile title="Followers" @headerBackEvent="$router.push('/accountMenu')"></c-header-mobile>
-    <c-followers></c-followers>
-  </section>
+  <layout name="LayoutDefault">
+    <section section-followers-mobile class="full-size-window">
+      <c-header-mobile title="Followers" @headerBackEvent="$router.push('/accountMenu')"></c-header-mobile>
+      <c-followers></c-followers>
+    </section>
+  </layout>
 </template>
 
 <script>

@@ -1,6 +1,6 @@
 <template>
-  <layout name="LayoutDefault">
-    <section side-panel class="full-size-window">
+  <layout name="LayoutMap">
+    <section side-panel class="full-size-window main-side-panel">
       <c-header-mobile :title="pinName" @headerBackEvent="$router.go(-1)" v-if="isMobileSize"></c-header-mobile>
 
       <nav class="btn-back" v-else>
@@ -375,6 +375,12 @@
 </script>
 
 <style scoped>
+  .main-side-panel {
+    position: absolute;
+    z-index: 99;
+    background: #FFF;
+  }
+
   .col-no-padding {
     padding-left: 0;
     padding-right: 0;
@@ -385,6 +391,7 @@
     background-position: bottom;
     background-size: contain;
     min-height: 100%;
+    background-color: #FFF;
   }
 
   .container-side-panel .card,

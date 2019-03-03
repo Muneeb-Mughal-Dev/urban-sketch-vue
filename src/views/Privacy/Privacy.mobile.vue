@@ -1,8 +1,10 @@
 <template>
-  <section section-privacy-mobile class="full-size-window">
-    <c-header-mobile title="Privacy" @headerBackEvent="$router.push('/accountMenu')"></c-header-mobile>
-    <c-privacy></c-privacy>
-  </section>
+  <layout name="LayoutDefault">
+    <section section-privacy-mobile class="full-size-window">
+      <c-header-mobile title="Privacy" @headerBackEvent="$router.push('/accountMenu')"></c-header-mobile>
+      <c-privacy></c-privacy>
+    </section>
+  </layout>
 </template>
 
 <script>

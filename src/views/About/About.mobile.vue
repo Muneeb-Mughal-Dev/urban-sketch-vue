@@ -1,8 +1,10 @@
 <template>
-  <section section-about-mobile class="full-size-window">
-    <c-header-mobile title="About" @headerBackEvent="$router.push('/settings')"></c-header-mobile>
-    <c-about></c-about>
-  </section>
+  <layout name="LayoutDefault">
+    <section section-about-mobile class="full-size-window">
+      <c-header-mobile title="About" @headerBackEvent="$router.push('/settings')"></c-header-mobile>
+      <c-about></c-about>
+    </section>
+  </layout>
 </template>
 
 <script>

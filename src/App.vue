@@ -1,6 +1,6 @@
 <template>
   <div id="app">
-    <component :is="isMobileSize ? 'LayoutDefault' : layoutName">
+    <component :is="layoutName">
       <router-view/>
     </component>
     <loading :active.sync="isLoading" :is-full-page="true" background-color="#495057" loader="loader" />

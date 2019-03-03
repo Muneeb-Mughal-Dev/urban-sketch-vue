@@ -1,8 +1,10 @@
 <template>
-  <section section-points-mobile class="full-size-window">
-    <c-header-mobile title="Points" @headerBackEvent="$router.push('/accountMenu')"></c-header-mobile>
-    <c-points></c-points>
-  </section>
+  <layout name="LayoutDefault">
+    <section section-points-mobile class="full-size-window">
+      <c-header-mobile title="Points" @headerBackEvent="$router.push('/accountMenu')"></c-header-mobile>
+      <c-points></c-points>
+    </section>
+  </layout>
 </template>
 
 <script>

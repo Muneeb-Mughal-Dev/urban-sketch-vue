@@ -1,8 +1,10 @@
 <template>
-  <section section-profile-mobile>
-    <c-header-mobile title="My Profile" @headerBackEvent="$router.push('/')"></c-header-mobile>
-    <c-profile></c-profile>
-  </section>
+  <layout name="LayoutDefault">
+    <section section-profile-mobile>
+      <c-header-mobile title="My Profile" @headerBackEvent="$router.push('/')"></c-header-mobile>
+      <c-profile></c-profile>
+    </section>
+  </layout>
 </template>
 
 <script>

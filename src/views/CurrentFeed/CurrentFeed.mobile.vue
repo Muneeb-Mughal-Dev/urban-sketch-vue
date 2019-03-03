@@ -1,8 +1,10 @@
 <template>
-  <section section-current-feed-mobile class="full-size-window">
-    <c-header-mobile title="FEED" @headerBackEvent="$router.push('/')"></c-header-mobile>
-    <c-feed></c-feed>
-  </section>
+  <layout name="LayoutDefault">
+    <section section-current-feed-mobile class="full-size-window">
+      <c-header-mobile title="FEED" @headerBackEvent="$router.push('/')"></c-header-mobile>
+      <c-feed></c-feed>
+    </section>
+  </layout>
 </template>
 
 <script>

@@ -1,8 +1,10 @@
 <template>
-  <section section-account-menu-mobile class="full-size-window">
-    <c-header-mobile title="Notifications" @headerBackEvent="$router.push('/currentFeed')"></c-header-mobile>
-    <c-notifications></c-notifications>
-  </section>
+  <layout name="LayoutDefault">
+    <section section-account-menu-mobile class="full-size-window">
+      <c-header-mobile title="Notifications" @headerBackEvent="$router.push('/currentFeed')"></c-header-mobile>
+      <c-notifications></c-notifications>
+    </section>
+  </layout>
 </template>
 
 <script>
