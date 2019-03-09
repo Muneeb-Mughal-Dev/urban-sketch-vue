@@ -51,7 +51,6 @@
                 <label for="bio">Bio</label>
                 <input type="text" name="bio" class="form-control" placeholder="tell us a little about yourself" :value="bio" ref="bio">
               </div>
-
             </div>
           </div>
           <div class="row mb-4 mt-4">

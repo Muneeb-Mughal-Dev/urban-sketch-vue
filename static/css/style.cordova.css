@@ -14,14 +14,14 @@
   background-image: url('../../static/images/search.svg');
 }
 
-.statusbar-overlay {
-  padding-top: 20px;
+/* .statusbar-overlay {
+  padding-top: env(safe-area-inset-top);
   background: #FFF;
 }
 
 #section-search-mobile {
-  margin-top: 20px;
-}
+  margin-top: env(safe-area-inset-top);
+} */
 
 /* iphone 3 */
 @media only screen and (min-device-width: 320px) and (max-device-height: 480px) and (-webkit-device-pixel-ratio: 1) {}
@@ -39,29 +39,13 @@
 @media only screen and (min-device-width: 414px) and (max-device-height: 736px) and (-webkit-device-pixel-ratio: 3) {}
 
 /* iphone X */
-@media only screen and (min-device-width: 375px) and (max-device-height: 812px) and (-webkit-device-pixel-ratio: 3) {
-  #section-search-mobile {
-    margin-top: 0px;
-  }
-}
+@media only screen and (min-device-width: 375px) and (max-device-height: 812px) and (-webkit-device-pixel-ratio: 3) {}
 
 /* iphone XR */
-@media only screen and (min-device-width : 414px) and (max-device-height : 896px) and (-webkit-device-pixel-ratio : 2) {
-  #section-search-mobile {
-    margin-top: 0px;
-  }
-}
+@media only screen and (min-device-width : 414px) and (max-device-height : 896px) and (-webkit-device-pixel-ratio : 2) {}
 
 /* iphone XS */
-@media only screen and (min-device-width : 375px) and (max-device-height : 812px) and (-webkit-device-pixel-ratio : 3) {
-  #section-search-mobile {
-    margin-top: 0px;
-  }
-}
+@media only screen and (min-device-width : 375px) and (max-device-height : 812px) and (-webkit-device-pixel-ratio : 3) {}
 
 /* iphone XS Max */
-@media only screen and (min-device-width : 414px) and (max-device-height : 896px) and (-webkit-device-pixel-ratio : 3) {
-  #section-search-mobile {
-    margin-top: 0px;
-  }
-}
+@media only screen and (min-device-width : 414px) and (max-device-height : 896px) and (-webkit-device-pixel-ratio : 3) {}
