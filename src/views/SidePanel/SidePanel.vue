@@ -1,5 +1,5 @@
 <template>
-  <layout name="LayoutMap">
+  <layout :name="isMobileSize ? 'LayoutMapMobile' : 'LayoutMap'">
     <section side-panel class="full-size-window main-side-panel">
       <c-header-mobile :title="pinName" @headerBackEvent="$router.go(-1)" v-if="isMobileSize"></c-header-mobile>
 
