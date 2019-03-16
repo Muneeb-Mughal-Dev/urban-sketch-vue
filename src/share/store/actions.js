@@ -81,7 +81,7 @@ export default {
   /**
    * Map
    */
-  // actionData = { container, center, zoom, interactive, isAddSearch }
+  // actionData = { container, center, zoom, dataSource, markerConfig, isAddSearch }
   initMap(context, actionData) {
     return new Promise((resolve, reject) => {
       var config = {
@@ -91,10 +91,14 @@ export default {
         zoom: actionData.zoom,
         interactive: actionData.interactive === undefined ? true : actionData.interactive
       };
-      var map = MapTool.init(context.state.mapboxAccessToken, config, actionData.isAddSearch);
+      var map = MapTool.init(context.state.mapboxAccessToken, config, actionData.dataSource, actionData.markerConfig, actionData.isAddSearch);
 
       return resolve(map);
     });
+  },
+  // actionData = { map, dataSource }
+  reloadMapResource(context, actionData){
+    MapTool.reloadMapResource(actionData.map, actionData.dataSource);
   },
   // actionData = { searchString }
   mapSearch(context, actionData) {

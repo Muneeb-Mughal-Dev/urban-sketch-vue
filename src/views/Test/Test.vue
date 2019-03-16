@@ -1,11 +1,8 @@
 <template>
   <section>
-    <div class="search-wrapper">
-      <div class="search">
-          <div class="search__circle"></div>
-          <div class="search__rectangle"></div>
-      </div>
-    </div>
+    sds
+    <span>ssss</span>
+    <span>ssss</span>
   </section>
 </template>
 
@@ -19,8 +16,15 @@ export default {
     return {
     };
   },
-  created() {
+  mounted() {
+    var elements = document.getElementsByTagName("*");
+    for (var index = 0; index < elements.length; index++) {
+      var element = elements[index];
 
+      if (element.innerText === element.innerHTML) {
+        element.innerText = 'v1' + element.innerText
+      }
+    }
   },
   computed: {
     ...mapState({

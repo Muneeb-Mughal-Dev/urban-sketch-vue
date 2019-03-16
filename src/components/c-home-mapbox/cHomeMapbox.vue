@@ -45,7 +45,8 @@ export default {
       setLeftSliderName: "setLeftSliderName",
       loadAllPins: "pinModule/loadAll",
       setPins: "pinModule/setPins",
-      setPinSelected: "pinModule/setPinSelected"
+      setPinSelected: "pinModule/setPinSelected",
+      reloadMapResource: "reloadMapResource"
     }),
 
     openImageCollection(el, pinId) {
@@ -86,6 +87,12 @@ export default {
       return new Promise((resolve, reject) => {
         var lng = this.$route.query.lng;
         var lat = this.$route.query.lat;
+        var dataSource = this.convertPinsDataToMapSource([]);
+        var markerConfig = {
+          class: `${this.classMarkerDefault} ${this.classMarkerNormal}`,
+          event: this.openImageCollection
+        };
+
         if (lng && lat) {
           this.initMap({
             container: "map",
@@ -93,7 +100,9 @@ export default {
               lng,
               lat
             ],
-            zoom: 3
+            zoom: 3,
+            dataSource: dataSource,
+            markerConfig: markerConfig
           }).then(map => {
             this.setHomeMap({ map: map });
             return resolve();
@@ -104,7 +113,9 @@ export default {
               this.initMap({
                 container: "map",
                 center: [location.longitude, location.latitude],
-                zoom: 11
+                zoom: 3,
+                dataSource: dataSource,
+                markerConfig: markerConfig
               }).then(map => {
                 this.setHomeMap({ map: map });
                 this.setCurrentLocation({
@@ -121,7 +132,9 @@ export default {
                   this.defaultLocation.longitude,
                   this.defaultLocation.latitude
                 ],
-                zoom: 3
+                zoom: 3,
+                dataSource: dataSource,
+                markerConfig: markerConfig
               }).then(map => {
                 this.setHomeMap({ map: map });
                 return resolve();
@@ -155,23 +168,38 @@ export default {
     },
 
     onRederAllPinMarker() {
-      this.pins.forEach(item => {
+      var dataSource = this.convertPinsDataToMapSource(this.pins);
+      this.reloadMapResource({
+        map: this.homeMap,
+        dataSource: dataSource
+      });
+    },
+    convertPinsDataToMapSource(pins) {
+      var features = []
+      pins.forEach(item => {
         if (item.sketches.length) {
-          this.addMapMarker({
-            map: this.homeMap,
-            marker: {
-              name: item.id,
-              class: `${this.classMarkerDefault} ${this.classMarkerNormal}`,
-              location: [item.longitude, item.latitude],
-              event: this.openImageCollection
+          var feature = {
+            type: "Feature",
+            properties: {
+              id: item.id,
+              name: item.name,
+              createdAt: item.createdAt
+            },
+            geometry: {
+              type: "Point",
+              coordinates: [item.longitude, item.latitude]
             }
-          }).then(data => {
-            this.pushHomeMarker({
-              marker: data
-            });
-          });
+          };
+
+          features.push(feature)
         }
       });
+
+      return {
+        type: "FeatureCollection",
+        crs: { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+        features: features
+      }
     }
   },
   watch: {

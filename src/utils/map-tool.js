@@ -3,15 +3,54 @@ import MapboxGeocoder from 'mapbox-gl-geocoder';
 import 'mapbox-gl-geocoder/dist/mapbox-gl-geocoder.css';
 
 const urlSearch = 'https://api.mapbox.com/geocoding/v5/mapbox.places/';
+const TIME_DELAY = 2000;
+
+/**
+ * Call a function when the map's style has loaded. You can safely add and
+ * modify map layers within this function
+ *
+ * @param {mapboxgl.Map} map
+ * @param {function} fn
+ */
+function onMapStyleLoaded (map, fn) {
+  if (map.isStyleLoaded()) return process.nextTick(fn)
+  map.once('styledata', () => onMapStyleLoaded(map, fn))
+}
+
+/**
+ * Call a function when the map's tiles have loaded, i.e. most network activity
+ * is complete (although sprite and font loading may still be occurring)
+ *
+ * @param {mapboxgl.Map} map
+ * @param {function} fn
+ */
+function onMapTilesLoaded (map, fn) {
+  if (map.areTilesLoaded()) return process.nextTick(fn)
+  map.once('sourcedata', () => onMapTilesLoaded(map, fn))
+}
+
+/**
+ * Call a function when the map has finished rendering and transitions are
+ * complete
+ *
+ * @param {mapboxgl.Map} map
+ * @param {function} fn
+ */
+function onMapRenderComplete (map, fn) {
+  if (map.loaded()) return process.nextTick(fn)
+  map.once('render', () => onMapRenderComplete(map, fn))
+}
 
 const MapTool = {
   /**
    *
    * @param {string} accessToken
    * @param {json map option} config
+   * @param {geojson} dataSource
+   * @param {object: { class, event}} markerConfig
    * return element map
    */
-  init(accessToken, config, isAddSearch = false) {
+  init(accessToken, config, dataSource, markerConfig, isAddSearch = false) {
     mapboxgl.accessToken = accessToken;
     var map = new mapboxgl.Map(config);
 
@@ -21,7 +60,142 @@ const MapTool = {
       }));
     }
 
+    map.on('load', function () {
+      map.addSource("pinsurban", {
+        type: "geojson",
+        data: dataSource,
+        cluster: true,
+        clusterMaxZoom: 14, // Max zoom to cluster points on
+        clusterRadius: 50 // Radius of each cluster when clustering points (defaults to 50)
+      });
+
+      map.addLayer({
+        id: "clusters",
+        type: "circle",
+        source: "pinsurban",
+        filter: ["==", "cluster", true],
+        paint: {
+          // Use step expressions (https://docs.mapbox.com/mapbox-gl-js/style-spec/#expressions-step)
+          // with three steps to implement three types of circles:
+          //   * Blue, 20px circles when point count is less than 10
+          //   * Yellow, 30px circles when point count is between 10 and 50
+          //   * Pink, 40px circles when point count is greater than or equal to 50
+          "circle-color": [
+            "step",
+            ["get", "point_count"],
+            "#51bbd6",
+            10,
+            "#f1f075",
+            50,
+            "#f28cb1"
+          ],
+          "circle-radius": [
+            "step",
+            ["get", "point_count"],
+            20,
+            10,
+            30,
+            50,
+            40
+          ]
+        }
+      });
+
+      map.addLayer({
+        id: "cluster-count",
+        type: "symbol",
+        source: "pinsurban",
+        filter: ["==", "cluster", true],
+        layout: {
+          "text-field": "{point_count_abbreviated}",
+          "text-font": ["DIN Offc Pro Medium", "Arial Unicode MS Bold"],
+          "text-size": 12
+        }
+      });
+
+      // inspect a cluster on click
+      map.on('click', 'clusters', function (e) {
+        var features = map.queryRenderedFeatures(e.point, {
+          layers: ['clusters']
+        });
+        var clusterId = features[0].properties.cluster_id;
+        map.getSource('pinsurban').getClusterExpansionZoom(clusterId, function (err, zoom) {
+          if (err)
+            return;
+
+          map.easeTo({
+            center: features[0].geometry.coordinates,
+            zoom: zoom
+          });
+        });
+
+        setTimeout(function(){ updateMarkers(); }, TIME_DELAY);
+      });
+
+      map.on('mouseenter', 'clusters', function () {
+        map.getCanvas().style.cursor = 'pointer';
+      });
+      map.on('mouseleave', 'clusters', function () {
+        map.getCanvas().style.cursor = '';
+      });
+
+      // objects for caching and keeping track of HTML marker objects (for performance)
+      var markers = {};
+      var markersOnScreen = {};
+
+      function updateMarkers() {
+        var newMarkers = {};
+        var features = map.querySourceFeatures('pinsurban');
+
+        // for every cluster on the screen, create an HTML marker for it (if we didn't yet),
+        // and add it to the map if it's not there already
+        for (var i = 0; i < features.length; i++) {
+          var coords = features[i].geometry.coordinates;
+          var props = features[i].properties;
+          if (props.cluster) continue;
+          var id = props.id;
+
+          var marker = markers[id];
+          if (!marker) {
+            var el = document.createElement('div');
+            el.id = `pin-${id}`
+            el.className = markerConfig.class;
+
+            el.addEventListener('click', () => {
+              markerConfig.event(el, id);
+            });
+
+            marker = markers[id] = new mapboxgl.Marker({
+              element: el
+            }).setLngLat(coords);
+          }
+          newMarkers[id] = marker;
+
+          if (!markersOnScreen[id])
+            marker.addTo(map);
+        }
+        // for every marker we've added previously, remove those that are no longer visible
+        for (id in markersOnScreen) {
+          if (!newMarkers[id])
+            markersOnScreen[id].remove();
+        }
+        markersOnScreen = newMarkers;
+      }
+
+      map.on('data', function (e) {
+        if (e.sourceId !== 'pinsurban' || !e.isSourceLoaded) return;
+
+        map.on('move', updateMarkers);
+        map.on('moveend', updateMarkers);
+        updateMarkers();
+      });
+    });
+
     return map;
+  },
+
+  reloadMapResource(map, dataSource) {
+    onMapRenderComplete(map, () => map.getSource('pinsurban').setData(dataSource))
   },
 
   /**
@@ -84,17 +258,17 @@ const MapTool = {
     return new Promise((resolve, reject) => {
       var url = `${urlSearch}${searchString}.json?access_token=${accessToken}`
       fetch(url)
-        .then(function(response) {
+        .then(function (response) {
           if (!response.ok) {
             throw Error(response.statusText);
           }
           // Read the response as json.
           return response.json();
         })
-        .then(function(responseAsJson) {
+        .then(function (responseAsJson) {
           return resolve(responseAsJson.features);
         })
-        .catch(function(error) {
+        .catch(function (error) {
           return reject(error);
         });
     })
