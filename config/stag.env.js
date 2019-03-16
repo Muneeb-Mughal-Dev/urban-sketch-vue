@@ -2,7 +2,7 @@
 module.exports = {
   NODE_ENV: '"stag"',
   APP_NAME: '"Urban Sketch"',
-  API_BASE_URL: '"https://o5oqd2192h.execute-api.us-east-1.amazonaws.com/dev/"',
+  API_BASE_URL: '"https://r10oeuw8q2.execute-api.us-east-1.amazonaws.com/dev/"',
   API_SEARCH_URL: '"https://4o5zozgs6f.execute-api.us-east-1.amazonaws.com/prod"',
   MAIL_SUPPORT : '"contact@urbansketch.io"',
   DEFAULT: `{
@@ -19,7 +19,7 @@ module.exports = {
     defaultStyle: "mapbox://styles/mapbox/light-v9"
   }`,
   AWS: `{
-    urlPreSigned: 'https://o5oqd2192h.execute-api.us-east-1.amazonaws.com/dev/presignedurl',
+    urlPreSigned: 'https://r10oeuw8q2.execute-api.us-east-1.amazonaws.com/dev/presignedurl',
     urlS3: 'https://s3.amazonaws.com/usk',
   }`
 }
