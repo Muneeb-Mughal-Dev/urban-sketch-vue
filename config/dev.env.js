@@ -8,10 +8,6 @@ module.exports = merge(prodEnv, {
   APP_NAME: '"Urban Sketch"',
   API_BASE_URL: '"https://r10oeuw8q2.execute-api.us-east-1.amazonaws.com/dev/"',
   API_SEARCH_URL: '"https://4o5zozgs6f.execute-api.us-east-1.amazonaws.com/prod"',
-  MAPBOX: `{
-    accessToken: "pk.eyJ1IjoibmFkaXIwMDIiLCJhIjoiY2puaWY3djNqMG8wbzN3cXRtZnMwenlzOCJ9.Beichz_sLqqEBwhK2Lzf1g",
-    defaultStyle: "mapbox://styles/mapbox/light-v9"
-  }`,
   FACEBOOK: `{
     appId: "1633434670093801"
   }`,
@@ -20,7 +16,7 @@ module.exports = merge(prodEnv, {
   }`,
   MAPBOX: `{
     accessToken: "pk.eyJ1IjoibmFkaXIwMDIiLCJhIjoiY2puaWY3djNqMG8wbzN3cXRtZnMwenlzOCJ9.Beichz_sLqqEBwhK2Lzf1g",
-    defaultStyle: "mapbox://styles/mapbox/light-v9"
+    defaultStyle: "mapbox://styles/nadir002/cjtgkexnk07bq1flccv5s5j5e"
   }`,
   AWS: `{
     urlPreSigned: 'https://r10oeuw8q2.execute-api.us-east-1.amazonaws.com/dev/presignedurl',

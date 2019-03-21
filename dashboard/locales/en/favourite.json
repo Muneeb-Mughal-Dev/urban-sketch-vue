@@ -1,0 +1,10 @@
+{
+  "LABELS": {
+    "id": "Id",
+    "userId": "User Id",
+    "name": "Name",
+    "email": "email",
+    "image_url": "image_url",
+    "createdAt": "Created At"
+  }
+}

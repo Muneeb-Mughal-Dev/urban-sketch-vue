@@ -1,0 +1,15 @@
+{
+  "SEO": {
+    "title": "Urban Sketch",
+    "desc": "Urban Sketch",
+    "keywords": "",
+    "img": "/images/share/bolide-default.png",
+    "website": "https://urbansketch.io"
+  },
+  "FOOTER": {
+    "copyright": "All Rights Reserved."
+  },
+  "TABLE": {
+    "action": "ACTION"
+  }
+}

@@ -1,0 +1,20 @@
+// Here you can add other styles
+.animated {
+  animation-duration: 0.2s;
+}
+
+.marker {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  width: 30px;
+  height: 30px;
+}
+
+.marker-red {
+  background-image: url('/images/red-marker@sm.png');
+}
+
+.ta-center {
+  text-align: center
+}

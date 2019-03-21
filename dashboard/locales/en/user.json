@@ -1,0 +1,13 @@
+{
+  "LABELS": {
+    "id": "Id",
+    "name": "Name",
+    "email": "Email",
+    "imageUrl": "Image Url",
+    "thumbnail": "Thumbnail",
+    "createdAt": "Created At",
+    "bio": "Bio",
+    "instaHandle": "Insta Handle",
+    "website": "Website"
+  }
+}

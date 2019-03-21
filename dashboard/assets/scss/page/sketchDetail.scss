@@ -1,0 +1,24 @@
+#sketchDetail {
+  table {
+    .img-thumbnail {
+      padding: 0.1rem;
+      height: 3rem;
+    }
+  }
+
+  #map {
+    width: 100%;
+    height: 300px;
+    background-color: #5a5a5a;
+  }
+
+  .img-sketch {
+    padding: 0.1rem;
+    max-height: 8rem;
+  }
+
+  .user-id {
+    background-color: #e4e7ea;
+    opacity: 1;
+  }
+}

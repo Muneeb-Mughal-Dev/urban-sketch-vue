@@ -69,35 +69,47 @@ const MapTool = {
         clusterRadius: 50 // Radius of each cluster when clustering points (defaults to 50)
       });
 
+      // map.addLayer({
+      //   id: "clusters",
+      //   type: "circle",
+      //   source: "pinsurban",
+      //   filter: ["==", "cluster", true],
+      //   paint: {
+      //     // Use step expressions (https://docs.mapbox.com/mapbox-gl-js/style-spec/#expressions-step)
+      //     // with three steps to implement three types of circles:
+      //     //   * Blue, 20px circles when point count is less than 10
+      //     //   * Yellow, 30px circles when point count is between 10 and 50
+      //     //   * Pink, 40px circles when point count is greater than or equal to 50
+      //     "circle-color": [
+      //       "step",
+      //       ["get", "point_count"],
+      //       "#51bbd6",
+      //       10,
+      //       "#f1f075",
+      //       50,
+      //       "#f28cb1"
+      //     ],
+      //     "circle-radius": [
+      //       "step",
+      //       ["get", "point_count"],
+      //       20,
+      //       10,
+      //       30,
+      //       50,
+      //       40
+      //     ]
+      //   }
+      // });
+
       map.addLayer({
         id: "clusters",
-        type: "circle",
+        type: "symbol",
         source: "pinsurban",
         filter: ["==", "cluster", true],
-        paint: {
-          // Use step expressions (https://docs.mapbox.com/mapbox-gl-js/style-spec/#expressions-step)
-          // with three steps to implement three types of circles:
-          //   * Blue, 20px circles when point count is less than 10
-          //   * Yellow, 30px circles when point count is between 10 and 50
-          //   * Pink, 40px circles when point count is greater than or equal to 50
-          "circle-color": [
-            "step",
-            ["get", "point_count"],
-            "#51bbd6",
-            10,
-            "#f1f075",
-            50,
-            "#f28cb1"
-          ],
-          "circle-radius": [
-            "step",
-            ["get", "point_count"],
-            20,
-            10,
-            30,
-            50,
-            40
-          ]
+        layout: {
+          "icon-image": "marker-15",
+          "icon-size": 2.3,
+          "icon-allow-overlap": true
         }
       });
 
@@ -110,6 +122,9 @@ const MapTool = {
           "text-field": "{point_count_abbreviated}",
           "text-font": ["DIN Offc Pro Medium", "Arial Unicode MS Bold"],
           "text-size": 12
+        },
+        paint: {
+          "text-color": "#FFFFFF",
         }
       });
 
