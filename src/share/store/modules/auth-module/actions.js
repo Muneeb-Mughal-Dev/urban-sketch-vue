@@ -2,9 +2,11 @@ import * as types from '../../mutation-types'
 import {
   UserService,
   AuthService,
-  FacebookService
+  FacebookService,
+  GoogleService
 } from '../../../services'
 import FacebookTool from '../../../../utils/facebook-tool'
+import GoogleTool from '../../../../utils/google-tool'
 
 export default {
   //actionData
@@ -16,29 +18,54 @@ export default {
     });
 
     return new Promise((resolve, reject) => {
-      FacebookTool.login()
-        .then(resLoginFacebook => {
-          FacebookService
-            .getCurrentInfo(resLoginFacebook.authResponse.accessToken)
-            .then(resGetCurrentInfo => {
-              context.commit({
-                type: types.STOP_LOADING
-              }, {
-                root: true
-              });
+      var provider = actionData.provider;
 
-              return resolve(resGetCurrentInfo);
-            })
-            .catch(errors => {
-              context.commit({
-                type: types.STOP_LOADING
-              }, {
-                root: true
-              });
+      if (provider === 'GOOGLE') {
+        GoogleTool.login()
+          .then(googleUser => {
+            GoogleService.getCurrentInfo(googleUser)
+              .then(userInfo => {
+                context.commit({
+                  type: types.STOP_LOADING
+                }, {
+                  root: true
+                });
+                return resolve(userInfo);
+              })
+              .catch(errors => {
+                context.commit({
+                  type: types.STOP_LOADING
+                }, {
+                  root: true
+                });
 
-              return reject(errors);
-            });
-        })
+                return reject(errors);
+              });
+          })
+      } else {
+        FacebookTool.login()
+          .then(resLoginFacebook => {
+            FacebookService
+              .getCurrentInfo(resLoginFacebook.authResponse.accessToken)
+              .then(userInfo => {
+                context.commit({
+                  type: types.STOP_LOADING
+                }, {
+                  root: true
+                });
+                return resolve(userInfo);
+              })
+              .catch(errors => {
+                context.commit({
+                  type: types.STOP_LOADING
+                }, {
+                  root: true
+                });
+
+                return reject(errors);
+              });
+          })
+      }
     })
   },
   //actionData
@@ -50,25 +77,50 @@ export default {
     });
 
     return new Promise((resolve, reject) => {
-      FacebookTool.logout()
-        .then(data => {
-          context.commit({
-            type: types.STOP_LOADING
-          }, {
-            root: true
-          });
+      var provider = context.state.provider;
 
-          return resolve(data);
-        })
-        .catch(error => {
-          context.commit({
-            type: types.STOP_LOADING
-          }, {
-            root: true
-          });
+      if (provider === 'GOOGLE') {
+        GoogleTool.logout()
+          .then(data => {
+            context.commit({
+              type: types.STOP_LOADING
+            }, {
+              root: true
+            });
 
-          return reject(error);
-        })
+            return resolve(data);
+          })
+          .catch(error => {
+            context.commit({
+              type: types.STOP_LOADING
+            }, {
+              root: true
+            });
+
+            return reject(error);
+          })
+      } else {
+        FacebookTool.logout()
+          .then(data => {
+            context.commit({
+              type: types.STOP_LOADING
+            }, {
+              root: true
+            });
+
+            return resolve(data);
+          })
+          .catch(error => {
+            context.commit({
+              type: types.STOP_LOADING
+            }, {
+              root: true
+            });
+
+            return reject(error);
+          })
+      }
+
     })
   },
   startup(context, actionData) {

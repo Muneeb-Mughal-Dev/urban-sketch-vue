@@ -24,7 +24,7 @@ export default class FacebookService {
           user.email = data.email;
           user.name = data.name;
           user.imageUrl = data.picture ? data.picture.data.url : undefined;
-          user.fbAuthToken = accessToken;
+          user.fbAuthToken = `FACEBOOK-${accessToken}`;
 
           this.getPicture(data.id, 'large', accessToken)
             .then((responseGetPicture) => {

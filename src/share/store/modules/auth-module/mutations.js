@@ -28,6 +28,12 @@ export default {
     state.sketches = data.sketches;
     state.followerCount = data.followerCount;
     state.followingCount = data.followingCount;
+
+    if (data.fbAuthToken.indexOf('GOOGLE') === 0) {
+      state.provider = 'GOOGLE';
+    } else {
+      state.provider = 'FACEBOOK';
+    }
   },
 
   // payload = { type, data }

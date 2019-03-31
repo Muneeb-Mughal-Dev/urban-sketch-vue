@@ -11,6 +11,7 @@ import TagServiceType from './TagService'
 import NotificationServiceType from './NotificationService'
 import FeedServiceType from './FeedService'
 import FollowServiceType from './FollowService'
+import GoogleServiceType from './GoogleService'
 
 export const AuthService = new AuthServiceType()
 export const UserService = new UserServiceType()
@@ -25,3 +26,4 @@ export const TagService = new TagServiceType()
 export const NotificationService = new NotificationServiceType()
 export const FeedService = new FeedServiceType()
 export const FollowService = new FollowServiceType()
+export const GoogleService = new GoogleServiceType()

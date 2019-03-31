@@ -18,6 +18,11 @@ import cLoader from './components/c-loader/cLoader.vue'
 import VueAnalytics from 'vue-analytics'
 import Layout from './layouts/Layout'
 import LayoutDefault from './layouts/LayoutDefault.vue'
+import firebase from "firebase";
+
+// Initialize Firebase
+var config = process.env.FIREBASE;
+firebase.initializeApp(config);
 
 Vue.config.productionTip = false
 Vue.use(BootstrapVue)

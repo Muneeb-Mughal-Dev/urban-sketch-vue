@@ -14,8 +14,13 @@
           <button
             type="button"
             class="btn btn-primary btn-block login-button"
-            @click="openFbLoginDialog"
+            @click="login('FACEBOOK')"
           >SIGN IN WITH FACEBOOK</button>
+          <button
+            type="button"
+            class="btn btn-primary btn-block login-button"
+            @click="login('GOOGLE')"
+          >SIGN IN WITH GOOGLE</button>
         </div>
         <div class="col-sm-12 t-center mt-3">
           <a href="https://urbansketch.org" class="goToWebsite">Need help?</a>
@@ -36,14 +41,14 @@ export default {
   created() {},
   methods: {
     ...mapActions({
-      login: "authModule/login",
+      loginAction: "authModule/login",
       addCurrentUser: "authModule/addCurrentUser",
       deleteCurrentUser: "authModule/deleteCurrentUser",
       startup: "authModule/startup",
       getCurrentUser: "authModule/getCurrentUser"
     }),
-    openFbLoginDialog() {
-      this.login()
+    login(provider) {
+      this.loginAction({provider: provider})
         .then(dataLogin => {
           this.addCurrentUser({
             currentUser: dataLogin
@@ -112,7 +117,7 @@ export default {
   font-family: Montserrat-Regular, sans-serif;
   width: 300px;
   height: 50px;
-  margin: auto;
+  margin: 1rem auto;
   border-radius: 0;
   background-color: #ffdd00;
   color: #3c371e;
