@@ -22,6 +22,7 @@ import Privacy from '../views/Privacy/Privacy.vue'
 import About from '../views/About/About.vue'
 import Support from '../views/Support/Support.vue'
 import Tutorial from '../views/Tutorial/Tutorial.vue'
+import CallbackAuth0 from '../views/Callback/CallbackAuth0.vue'
 
 Vue.use(Router)
 
@@ -175,6 +176,11 @@ export default new Router({
       path: '/search',
       name: 'Search',
       component: Search
+    },
+    {
+      path: '/callback',
+      name: 'CallbackAuth0',
+      component: CallbackAuth0
     },
     {
       path: '/test',

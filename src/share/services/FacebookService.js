@@ -7,10 +7,11 @@ import User from '../models/User';
 export default class FacebookService {
   /**
    *
-   * @param {string} accessToken
+   * @param {} dataFromLoginTool
    * return User
    */
-  getCurrentInfo(accessToken) {
+  getCurrentInfo(dataFromLoginTool) {
+    var accessToken = dataFromLoginTool.authResponse.accessToken;
     return new Promise((resolve, reject) => {
       axiosApi.get('https://graph.facebook.com/me?fields=email,first_name,last_name,picture,name', {
           headers: {

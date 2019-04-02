@@ -3,10 +3,12 @@ import {
   UserService,
   AuthService,
   FacebookService,
-  GoogleService
+  GoogleService,
+  Auth0Service
 } from '../../../services'
 import FacebookTool from '../../../../utils/facebook-tool'
 import GoogleTool from '../../../../utils/google-tool'
+import Auth0Tool from '../../../../utils/auth0-tool'
 
 export default {
   //actionData
@@ -19,53 +21,44 @@ export default {
 
     return new Promise((resolve, reject) => {
       var provider = actionData.provider;
+      var ProviderTool = null;
+      var ProviderService = null;
 
-      if (provider === 'GOOGLE') {
-        GoogleTool.login()
-          .then(googleUser => {
-            GoogleService.getCurrentInfo(googleUser)
-              .then(userInfo => {
-                context.commit({
-                  type: types.STOP_LOADING
-                }, {
-                  root: true
-                });
-                return resolve(userInfo);
-              })
-              .catch(errors => {
-                context.commit({
-                  type: types.STOP_LOADING
-                }, {
-                  root: true
-                });
-
-                return reject(errors);
-              });
-          })
-      } else {
-        FacebookTool.login()
-          .then(resLoginFacebook => {
-            FacebookService
-              .getCurrentInfo(resLoginFacebook.authResponse.accessToken)
-              .then(userInfo => {
-                context.commit({
-                  type: types.STOP_LOADING
-                }, {
-                  root: true
-                });
-                return resolve(userInfo);
-              })
-              .catch(errors => {
-                context.commit({
-                  type: types.STOP_LOADING
-                }, {
-                  root: true
-                });
-
-                return reject(errors);
-              });
-          })
+      switch (provider) {
+        case 'GOOGLE':
+          ProviderTool = GoogleTool;
+          ProviderService = GoogleService;
+          break;
+        case 'AUTH0':
+          ProviderTool = Auth0Tool;
+          ProviderService = Auth0Service;
+          break;
+        default:
+          ProviderTool = FacebookTool;
+          ProviderService = FacebookService;
       }
+
+      ProviderTool.login()
+        .then(dataFromProviderTool => {
+          ProviderService.getCurrentInfo(dataFromProviderTool)
+            .then(userInfo => {
+              context.commit({
+                type: types.STOP_LOADING
+              }, {
+                root: true
+              });
+              return resolve(userInfo);
+            })
+            .catch(errors => {
+              context.commit({
+                type: types.STOP_LOADING
+              }, {
+                root: true
+              });
+
+              return reject(errors);
+            });
+        })
     })
   },
   //actionData
@@ -78,49 +71,38 @@ export default {
 
     return new Promise((resolve, reject) => {
       var provider = context.state.provider;
+      var ProviderTool = null;
 
-      if (provider === 'GOOGLE') {
-        GoogleTool.logout()
-          .then(data => {
-            context.commit({
-              type: types.STOP_LOADING
-            }, {
-              root: true
-            });
-
-            return resolve(data);
-          })
-          .catch(error => {
-            context.commit({
-              type: types.STOP_LOADING
-            }, {
-              root: true
-            });
-
-            return reject(error);
-          })
-      } else {
-        FacebookTool.logout()
-          .then(data => {
-            context.commit({
-              type: types.STOP_LOADING
-            }, {
-              root: true
-            });
-
-            return resolve(data);
-          })
-          .catch(error => {
-            context.commit({
-              type: types.STOP_LOADING
-            }, {
-              root: true
-            });
-
-            return reject(error);
-          })
+      switch (provider) {
+        case 'GOOGLE':
+          ProviderTool = GoogleTool;
+          break;
+        case 'AUTH0':
+          ProviderTool = Auth0Tool;
+          break;
+        default:
+          ProviderTool = FacebookTool;
       }
 
+      ProviderTool.logout()
+        .then(data => {
+          context.commit({
+            type: types.STOP_LOADING
+          }, {
+            root: true
+          });
+
+          return resolve(data);
+        })
+        .catch(error => {
+          context.commit({
+            type: types.STOP_LOADING
+          }, {
+            root: true
+          });
+
+          return reject(error);
+        })
     })
   },
   startup(context, actionData) {

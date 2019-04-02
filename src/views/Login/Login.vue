@@ -1,20 +1,21 @@
 <template>
   <layout name="LayoutDefault">
-    <c-facebook-login> </c-facebook-login>
+    <c-login></c-login>
   </layout>
 </template>
 
 <script>
-  import cFacebookLogin from '@/components/c-FacebookLogin/cFacebookLogin'
+import cLogin from "@/components/c-login/cLogin";
 
-  export default {
-    name: "login",
-    components: {
-      cFacebookLogin
-    }
+export default {
+  name: "login",
+  components: {
+    cLogin
+  },
+  created() {
   }
+};
 </script>
 
 <style scoped>
-
 </style>

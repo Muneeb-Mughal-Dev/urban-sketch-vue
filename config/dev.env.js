@@ -22,6 +22,10 @@ module.exports = merge(prodEnv, {
     storageBucket: "testurbansketch-1553391649661.appspot.com",
     messagingSenderId: "727718418666"
   }`,
+  AUTH0: `{
+    "domain": "tamphan2.auth0.com",
+    "clientId": "7XRL7LlxHbW4iMO6Kww2VbMVOK8reWiH"
+  }`,
   MAPBOX: `{
     accessToken: "pk.eyJ1IjoibmFkaXIwMDIiLCJhIjoiY2puaWY3djNqMG8wbzN3cXRtZnMwenlzOCJ9.Beichz_sLqqEBwhK2Lzf1g",
     defaultStyle: "mapbox://styles/nadir002/cjtgkexnk07bq1flccv5s5j5e"

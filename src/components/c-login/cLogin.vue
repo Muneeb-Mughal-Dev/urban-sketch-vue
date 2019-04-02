@@ -21,6 +21,11 @@
             class="btn btn-primary btn-block login-button"
             @click="login('GOOGLE')"
           >SIGN IN WITH GOOGLE</button>
+          <button
+            type="button"
+            class="btn btn-primary btn-block login-button"
+            @click="login('AUTH0')"
+          >SIGN IN WITH AUTH0</button>
         </div>
         <div class="col-sm-12 t-center mt-3">
           <a href="https://urbansketch.org" class="goToWebsite">Need help?</a>
@@ -34,7 +39,7 @@
 import { mapActions } from "vuex";
 
 export default {
-  name: "c-facebook-login",
+  name: "c-login",
   data() {
     return {};
   },

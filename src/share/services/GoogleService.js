@@ -3,19 +3,19 @@ import User from '../models/User';
 export default class GoogleService {
   /**
    *
-   * @param {} data
+   * @param {} dataFromLoginTool
    * return User
    */
-  getCurrentInfo(data) {
+  getCurrentInfo(dataFromLoginTool) {
     return new Promise((resolve, reject) => {
-      var token = data.credential.accessToken;
-      var googleUser = data.user;
+      var token = dataFromLoginTool.credential.accessToken;
+      var googleUser = dataFromLoginTool.additionalUserInfo.profile;
 
       var user = new User();
-      user.id = googleUser.uid;
+      user.id = googleUser.id;
       user.email = googleUser.email;
-      user.name = googleUser.displayName;
-      user.imageUrl = googleUser.photoURL;
+      user.name = googleUser.name;
+      user.imageUrl = googleUser.picture;
       user.fbAuthToken = `GOOGLE-${token}`;
       // console.log(user)
       // alert(user.email);
