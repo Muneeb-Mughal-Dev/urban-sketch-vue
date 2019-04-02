@@ -1,18 +1,14 @@
 import Auth0 from "auth0-js";
 import Auth0Cordova from '@auth0/cordova';
 
-function intentHandler(url) {
-  Auth0Cordova.onRedirectUri(url);
-}
-window.handleOpenURL = intentHandler;
-
 const authConfig = process.env.AUTH0;
+const packageId = process.env.PACKAGE_ID;
 const auth0ResultNameStore = 'auth0Result';
 const auth0ErrorNameStore = 'auth0Error';
 
 const webAuth = new Auth0.WebAuth({
   domain: authConfig.domain,
-  redirectUri: `${window.location.origin}/callback`,
+  redirectUri: `${window.location.origin}/auth0-callback`,
   clientID: authConfig.clientId,
   responseType: "id_token",
   scope: "openid profile email"
@@ -22,20 +18,24 @@ const Auth0Tool = {
   login() {
     return new Promise((resolve, reject) => {
       if (process.env.PLATFORM_ENV === 'cordova') {
+        window.handleOpenURL = function(url) {
+          Auth0Cordova.onRedirectUri(url);
+        };
+
         var auth0 = new Auth0.Authentication({
-          domain: 'tamphan2.auth0.com',
-          clientID: '7XRL7LlxHbW4iMO6Kww2VbMVOK8reWiH'
+          domain: authConfig.domain,
+          clientID: authConfig.clientId
         });
 
         var client = new Auth0Cordova({
-          domain: 'tamphan2.auth0.com',
-          clientId: '7XRL7LlxHbW4iMO6Kww2VbMVOK8reWiH',
-          packageIdentifier: 'io.urbansketch.app'
+          domain: authConfig.domain,
+          clientId: authConfig.clientId,
+          packageIdentifier: packageId
         });
 
         var options = {
           scope: 'openid profile email',
-          audience: 'https://tamphan2.auth0.com/userinfo'
+          audience: `https://${authConfig.domain}/userinfo`
         };
 
         client.authorize(options, (errorAuthorize, authResult) => {
@@ -67,7 +67,7 @@ const Auth0Tool = {
             return reject(error);
           }
 
-          console.log(authResult);
+          // console.log(authResult);
           return resolve(authResult);
         });
       }
@@ -92,6 +92,7 @@ const Auth0Tool = {
       } else {
         opener[auth0ResultNameStore] = authResult;
       }
+      // console.log(authResult)
       // console.log(error, authResult)
       window.close();
       return false;

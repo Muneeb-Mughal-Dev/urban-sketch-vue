@@ -6,6 +6,7 @@ module.exports = merge(prodEnv, {
   NODE_ENV: '"dev"',
   PLATFORM_ENV: '"web"',
   APP_NAME: '"Urban Sketch"',
+  PACKAGE_ID: '"io.urbansketch.app"',
   API_BASE_URL: '"https://r10oeuw8q2.execute-api.us-east-1.amazonaws.com/dev/"',
   API_SEARCH_URL: '"https://4o5zozgs6f.execute-api.us-east-1.amazonaws.com/prod"',
   FACEBOOK: `{

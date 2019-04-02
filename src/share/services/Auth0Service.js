@@ -26,7 +26,7 @@ export default class Auth0Service {
       user.fbAuthToken = `AUTH0-${token}`;
       // console.log(token);
       // console.log(auth0User);
-      // return resolve(user);
+      return resolve(user);
     })
   }
 }
