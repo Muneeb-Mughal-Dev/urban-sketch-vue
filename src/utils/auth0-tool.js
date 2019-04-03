@@ -77,11 +77,7 @@ const Auth0Tool = {
 
   logout() {
     return new Promise((resolve, reject) => {
-      firebase.auth().signOut().then(function () {
-        return resolve('Logout success!')
-      }).catch(function (error) {
-        return reject(error)
-      });
+      return resolve('Logout success!');
     })
   },
 
