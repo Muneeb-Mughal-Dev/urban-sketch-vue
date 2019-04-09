@@ -1,8 +1,8 @@
 <template>
   <layout name="LayoutDefault">
     <section section-profile-mobile>
-      <c-header-mobile title="My Profile" @headerBackEvent="$router.push('/')"></c-header-mobile>
-      <c-profile></c-profile>
+      <c-header-mobile :title="profileName" @headerBackEvent="$router.push('/')"></c-header-mobile>
+      <c-profile @setProfileName="setProfileName"></c-profile>
     </section>
   </layout>
 </template>
@@ -22,12 +22,17 @@
       cProfile
     },
     data() {
-      return {};
+      return {
+        profileName: 'Profile'
+      };
     },
     created() {},
     computed: {
     },
     methods: {
+      setProfileName(name) {
+        this.profileName = name;
+      }
     }
   };
 </script>

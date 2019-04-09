@@ -92,10 +92,12 @@
                   <div class="media-body">
                     <span class="comment-name">@{{comment.name}}</span>
                     <p class="comment-value">{{comment.value}}</p>
-                    <b-btn :id="'menuEditComment-' + index" class="btn-eidt-comment"><i class="fas fa-ellipsis-v"></i></b-btn>
-                    <b-popover placement="lefttop" :target="'menuEditComment-' + index">
-                      <a @click="removeComment(comment.id)">Remove</a>
-                    </b-popover>
+                    <div class="acction-media" v-if="isLoggedIn && comment.userId === userId">
+                      <b-btn :id="'menuEditComment-' + index" class="btn-eidt-comment"><i class="fas fa-ellipsis-v"></i></b-btn>
+                      <b-popover placement="lefttop" :target="'menuEditComment-' + index">
+                        <a @click="removeComment(comment.id)">Remove</a>
+                      </b-popover>
+                    </div>
                   </div>
                 </div>
 
@@ -209,7 +211,7 @@
             .then(data => {
               this.sketch = data;
               this.pinName = data.pinName;
-
+              console.log(data)
               return resolve();
             })
             .catch(error => {

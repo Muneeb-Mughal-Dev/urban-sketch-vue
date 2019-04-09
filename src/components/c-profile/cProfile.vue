@@ -129,6 +129,7 @@
           })
           .then(data => {
             this.user = data;
+            this.$emit("setProfileName", data.name);
             if (data.sketches && data.sketches.length) {
               this.backgroundHeader = data.sketches[0].url;
             }
