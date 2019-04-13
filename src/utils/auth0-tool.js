@@ -1,99 +1,109 @@
-import Auth0 from "auth0-js";
-import Auth0Cordova from '@auth0/cordova';
+import axios from 'axios';
 
 const authConfig = process.env.AUTH0;
-const packageId = process.env.PACKAGE_ID;
-const auth0ResultNameStore = 'auth0Result';
-const auth0ErrorNameStore = 'auth0Error';
+const scope = 'openid profile email';
+const audience = `https://${authConfig.domain}/userinfo`;
+const connection = 'Username-Password-Authentication';
+const axiosAuth0Api = axios.create({
+  baseURL: `https://${authConfig.domain}`
+})
 
-const webAuth = new Auth0.WebAuth({
-  domain: authConfig.domain,
-  redirectUri: `${window.location.origin}/auth0-callback`,
-  clientID: authConfig.clientId,
-  responseType: "id_token",
-  scope: "openid profile email"
-});
+function signup(data) {
+  return new Promise((resolve, reject) => {
+    axiosAuth0Api.post('/dbconnections/signup', {
+        "client_id": authConfig.clientId,
+        "email": data.email,
+        "password": data.password,
+        "connection": connection,
+        "user_metadata": {
+          "name": data.name
+        }
+      })
+      .then(function (response) {
+        var data = response.data;
+        return resolve(data);
+      })
+      .catch(function (error) {
+        return reject(error);
+      });
+  })
+};
 
-const Auth0Tool = {
-  login() {
-    return new Promise((resolve, reject) => {
-      if (process.env.PLATFORM_ENV === 'cordova') {
-        window.handleOpenURL = function(url) {
-          Auth0Cordova.onRedirectUri(url);
-        };
+function login(data) {
+  return new Promise((resolve, reject) => {
+    axiosAuth0Api.post('/oauth/token', {
+        "grant_type": "password",
+        "username": data.email,
+        "password": data.password,
+        "audience": audience,
+        "scope": scope,
+        "client_id": authConfig.clientId
+      })
+      .then(function (response) {
+        var data = response.data;
+        if (data && data.access_token) {
+          getUserInfo(response.data.access_token)
+            .then(function (userInfo) {
+              userInfo.token = data.access_token;
+              return resolve(userInfo);
+            })
+            .catch(function (error) {
+              return reject(error);
+            });
+        } else {
+          return reject('Error login');
+        }
+      })
+      .catch(function (error) {
+        return reject(error);
+      });
+  })
+};
 
-        var auth0 = new Auth0.Authentication({
-          domain: authConfig.domain,
-          clientID: authConfig.clientId
-        });
+function logout() {
+  return new Promise((resolve, reject) => {
+    return resolve('Logout success!');
+  })
+};
 
-        var client = new Auth0Cordova({
-          domain: authConfig.domain,
-          clientId: authConfig.clientId,
-          packageIdentifier: packageId
-        });
+function getUserInfo(token) {
+  return new Promise((resolve, reject) => {
+    axiosAuth0Api.get('/userinfo', {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      })
+      .then(function (response) {
+        var data = response.data;
+        return resolve(data);
+      })
+      .catch(function (error) {
+        return reject(error);
+      })
+  })
+};
 
-        var options = {
-          scope: 'openid profile email',
-          audience: `https://${authConfig.domain}/userinfo`
-        };
+function changePassword(data) {
+  return new Promise((resolve, reject) => {
+    axiosAuth0Api.post('/dbconnections/change_password', {
+        "client_id": authConfig.clientId,
+        "email": data.email,
+        "password": '',
+        "connection": connection
+      })
+      .then(function (response) {
+        var data = response.data;
+        return resolve(data);
+      })
+      .catch(function (error) {
+        return reject(error);
+      });
+  })
+};
 
-        client.authorize(options, (errorAuthorize, authResult) => {
-          if (errorAuthorize) {
-            return reject(errorAuthorize);
-          }
-
-          var accessToken = authResult.accessToken;
-          auth0.userInfo(accessToken, (errorUserInfo, profile) => {
-            if (errorUserInfo) {
-              return reject(errorUserInfo);
-            }
-
-            var result = {
-              idToken: accessToken,
-              idTokenPayload: profile
-            }
-
-            return resolve(result);
-          })
-        });
-      } else {
-        webAuth.popup.authorize({
-        }, function(error, authResult) {
-          error = window[auth0ErrorNameStore];
-          authResult = window[auth0ResultNameStore];
-
-          if (error) {
-            return reject(error);
-          }
-
-          // console.log(authResult);
-          return resolve(authResult);
-        });
-      }
-
-    })
-  },
-
-  logout() {
-    return new Promise((resolve, reject) => {
-      return resolve('Logout success!');
-    })
-  },
-
-  handleAuthentication() {
-    webAuth.parseHash((error, authResult) => {
-      if (error) {
-        opener[auth0ErrorNameStore] = error;
-      } else {
-        opener[auth0ResultNameStore] = authResult;
-      }
-      // console.log(authResult)
-      // console.log(error, authResult)
-      window.close();
-      return false;
-    });
-  }
-}
-
-export default Auth0Tool;
+export default {
+  login,
+  logout,
+  signup,
+  changePassword
+};

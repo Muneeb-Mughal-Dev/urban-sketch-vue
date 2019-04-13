@@ -151,7 +151,13 @@ export default class UserService extends BackendService {
           }
         })
         .catch(error => {
-          return reject(error);
+          this.add(item)
+            .then(dataAdd => {
+              return resolve(dataAdd);
+            })
+            .catch(error => {
+              return reject(error);
+            });
         });
     })
   }

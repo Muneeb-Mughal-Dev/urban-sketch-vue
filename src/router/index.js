@@ -2,6 +2,8 @@ import Vue from 'vue'
 import Router from 'vue-router'
 import Home from '@/views/Home/Home'
 import Login from '@/views/Login/Login'
+import ForgotPassword from '@/views/ForgotPassword/ForgotPassword'
+import Signup from '@/views/Signup/Signup'
 import Test from '@/views/Test/Test'
 import SidePanel from '@/views/SidePanel/SidePanel'
 import Upload from '../views/Upload/Upload.vue'
@@ -36,6 +38,16 @@ export default new Router({
       path: '/login',
       name: 'Login',
       component: Login
+    },
+    {
+      path: '/forgotPassword',
+      name: 'ForgotPassword',
+      component: ForgotPassword
+    },
+    {
+      path: '/signup',
+      name: 'Signup',
+      component: Signup
     },
     {
       path: '/currentFeed',

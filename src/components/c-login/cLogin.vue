@@ -10,25 +10,50 @@
         </div>
       </div>
       <div class="row">
-        <div class="col-sm-12">
-          <button
-            type="button"
-            class="btn btn-primary btn-block login-button"
-            @click="login('FACEBOOK')"
-          >SIGN IN WITH FACEBOOK</button>
-          <button
-            type="button"
-            class="btn btn-primary btn-block login-button"
-            @click="login('GOOGLE')"
-          >SIGN IN WITH GOOGLE</button>
+        <div class="col-sm-12 t-center">
+          <div class="div-form-login">
+            <div class="form-group t-center">
+              <input type="text" name="email" class="form-control input-custom" placeholder="email"  v-model="email">
+            </div>
+            <div class="form-group t-center">
+              <input type="password" name="password" class="form-control input-custom" placeholder="Password"  v-model="password">
+            </div>
+          </div>
+
           <button
             type="button"
             class="btn btn-primary btn-block login-button"
             @click="login('AUTH0')"
-          >SIGN IN WITH AUTH0</button>
+          >SIGN IN</button>
         </div>
-        <div class="col-sm-12 t-center mt-3">
-          <a href="https://urbansketch.org" class="goToWebsite">Need help?</a>
+      </div>
+      <div class="row">
+        <div class="col-sm-12 t-center">
+          <div class="div-more-action">
+            <div class="div-more-action-left">
+              <span>Don't have an account?</span>
+              <a href="https://urbansketch.org">Sign up</a>
+            </div>
+            <div class="div-more-action-right">
+              <a href="https://urbansketch.org">Forgot password?</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row div-social">
+        <div class="col-xs-12 col-sm-6 div-social-left">
+          <button
+              type="button"
+              class="btn btn-primary login-button-social"
+              @click="login('FACEBOOK')"
+            >SIGN IN WITH FACEBOOK</button>
+        </div>
+        <div class="col-xs-12 col-sm-6 div-social-right">
+            <button
+              type="button"
+              class="btn btn-primary login-button-social"
+              @click="login('GOOGLE')"
+            >SIGN IN WITH GOOGLE</button>
         </div>
       </div>
     </div>
@@ -41,7 +66,10 @@ import { mapActions } from "vuex";
 export default {
   name: "c-login",
   data() {
-    return {};
+    return {
+      email: '',
+      password: '',
+    };
   },
   created() {},
   methods: {
@@ -53,7 +81,13 @@ export default {
       getCurrentUser: "authModule/getCurrentUser"
     }),
     login(provider) {
-      this.loginAction({provider: provider})
+      this.loginAction({
+          provider: provider,
+          data: {
+            email: this.email,
+            password: this.password,
+          }
+        })
         .then(dataLogin => {
           this.addCurrentUser({
             currentUser: dataLogin
@@ -98,8 +132,7 @@ export default {
 <style scoped>
 .login-div {
   width: 100%;
-  height: 100%;
-  position: absolute;
+  min-height: 100%;
   top: 0;
   bottom: 0;
   left: 0;
@@ -108,9 +141,7 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-image: url("../../../static/images/login-background.png");
-  background-position: left;
-  background-repeat: no-repeat;
+  background: url("../../../static/images/login-background.png") no-repeat center center fixed;
   background-size: cover;
 }
 
@@ -118,18 +149,36 @@ export default {
   display: inline-block;
 }
 
+.div-more-action {
+  width: 330px;
+  height: 50px;
+  display: inline-block;
+}
+
 .login-button {
   font-family: Montserrat-Regular, sans-serif;
-  width: 300px;
+  width: 330px;
   height: 50px;
   margin: 1rem auto;
   border-radius: 0;
   background-color: #ffdd00;
   color: #3c371e;
   border: none;
-  -webkit-box-shadow: 0 4px 3px -0px #d6d6d6;
-  -moz-box-shadow: 0 4px 3px -0px #d6d6d6;
-  box-shadow: 0 4px 3px -0px #d6d6d6;
+  font-weight: bold;
+  box-shadow: 0 6px 2px 0px #a0a0a0;
+}
+
+.login-button-social {
+  font-family: Montserrat-Regular, sans-serif;
+  width: 230px;
+  height: 35px;
+  font-size: .8rem;
+  margin: 1rem auto;
+  border-radius: 0;
+  background-color: #464646;
+  color: #FFF;
+  border: none;
+  font-weight: bold;
 }
 
 .logo-text {
@@ -142,9 +191,116 @@ export default {
   font-weight: bold;
 }
 
+.div-social {
+  text-align: center;
+}
+
+input.input-custom {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #000000;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+input[type="text"]::placeholder {
+  color: #ACACAC;
+  opacity: 1;
+}
+
+.div-more-action-left {
+  font-size: .7rem;
+  float: left;
+  color: #707070;
+  font-weight: bold;
+}
+
+.div-more-action-left a {
+  font-size: .7rem;
+  color: #487629;
+}
+
+.div-more-action-right {
+  font-size: .7rem;
+  float: right;
+  color: #C10230;
+  font-weight: bold;
+}
+
+.div-more-action-right a {
+  font-size: .7rem;
+  color: #C10230;
+}
+
+.div-form-login {
+  width: 330px;
+  height: 50px;
+  display: inline-table;
+}
+
+
 @media (max-width: 575.98px) {
+  .div-form-login {
+    width: 330px;
+    height: 50px;
+    display: inline-table;
+    padding: 20px;
+    background-color: #FFF;
+    opacity: .9;
+    border-radius: 5px;
+  }
+
+  .login-button{
+    box-shadow: none;
+  }
+
   .login-div {
     background-image: url("../../../static/images/mobile-login-background.png");
+  }
+
+  .div-more-action {
+    height: 15px;
+  }
+
+  .login-button-social {
+    width: 330px;
+    height: 50px;
+  }
+
+  .div-social-left {
+    text-align: center;
+  }
+
+  .div-social-right {
+    text-align: center;
+  }
+
+  .div-more-action-left {
+    color: #FFF;
+  }
+
+  .div-more-action-left a {
+    color: #FFDD00;
+  }
+
+  .div-more-action-right {
+    color: #FFDD00;
+  }
+
+  .div-more-action-right a {
+    color: #FFDD00;
+  }
+}
+
+@media (min-width: 576px) {
+  .div-social-left {
+    text-align: right;
+  }
+
+  .div-social-right {
+    text-align: left;
   }
 }
 </style>

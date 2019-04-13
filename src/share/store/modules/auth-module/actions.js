@@ -23,6 +23,7 @@ export default {
       var provider = actionData.provider;
       var ProviderTool = null;
       var ProviderService = null;
+      var moreData = actionData.data;
 
       switch (provider) {
         case 'GOOGLE':
@@ -38,7 +39,7 @@ export default {
           ProviderService = FacebookService;
       }
 
-      ProviderTool.login()
+      ProviderTool.login(moreData)
         .then(dataFromProviderTool => {
           ProviderService.getCurrentInfo(dataFromProviderTool)
             .then(userInfo => {
@@ -58,6 +59,15 @@ export default {
 
               return reject(errors);
             });
+        })
+        .catch(error => {
+          context.commit({
+            type: types.STOP_LOADING
+          }, {
+            root: true
+          });
+
+          return reject(errors);
         })
     })
   },
@@ -85,6 +95,64 @@ export default {
       }
 
       ProviderTool.logout()
+        .then(data => {
+          context.commit({
+            type: types.STOP_LOADING
+          }, {
+            root: true
+          });
+
+          return resolve(data);
+        })
+        .catch(error => {
+          context.commit({
+            type: types.STOP_LOADING
+          }, {
+            root: true
+          });
+
+          return reject(error);
+        })
+    })
+  },
+  resetPassword(context, actionData) {
+    context.commit({
+      type: types.BEGIN_LOADING
+    }, {
+      root: true
+    });
+
+    return new Promise((resolve, reject) => {
+      Auth0Tool.changePassword(actionData.data)
+        .then(data => {
+          context.commit({
+            type: types.STOP_LOADING
+          }, {
+            root: true
+          });
+
+          return resolve(data);
+        })
+        .catch(error => {
+          context.commit({
+            type: types.STOP_LOADING
+          }, {
+            root: true
+          });
+
+          return reject(error);
+        })
+    })
+  },
+  signup(context, actionData) {
+    context.commit({
+      type: types.BEGIN_LOADING
+    }, {
+      root: true
+    });
+
+    return new Promise((resolve, reject) => {
+      Auth0Tool.signup(actionData.data)
         .then(data => {
           context.commit({
             type: types.STOP_LOADING
