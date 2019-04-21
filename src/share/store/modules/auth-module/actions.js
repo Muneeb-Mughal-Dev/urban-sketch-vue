@@ -67,7 +67,7 @@ export default {
             root: true
           });
 
-          return reject(errors);
+          return reject(error);
         })
     })
   },

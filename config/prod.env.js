@@ -17,16 +17,16 @@ module.exports = {
     appId: "UA-127865269-1"
   }`,
   FIREBASE: `{
-    apiKey: "AIzaSyCIoxLIGiy6mcmJI7OZg6lXnV9Qa_mV_20",
-    authDomain: "testurbansketch-1553391649661.firebaseapp.com",
-    databaseURL: "https://testurbansketch-1553391649661.firebaseio.com",
-    projectId: "testurbansketch-1553391649661",
-    storageBucket: "testurbansketch-1553391649661.appspot.com",
-    messagingSenderId: "727718418666"
+    apiKey: "AIzaSyC57jauLUfT9a6R_LioLbIN8czxCL-DpEs",
+    authDomain: "urban-sketch-app-production.firebaseapp.com",
+    databaseURL: "https://urban-sketch-app-production.firebaseio.com",
+    projectId: "urban-sketch-app-production",
+    storageBucket: "urban-sketch-app-production.appspot.com",
+    messagingSenderId: "315522633919"
   }`,
   AUTH0: `{
-    "domain": "tamphan2.auth0.com",
-    "clientId": "7XRL7LlxHbW4iMO6Kww2VbMVOK8reWiH"
+    "domain": "urbansketch.auth0.com",
+    "clientId": "D7gpsFeb1zUcsD5L9atJtzSg3eECmhtd"
   }`,
   MAPBOX: `{
     accessToken: "pk.eyJ1IjoibmFkaXIwMDIiLCJhIjoiY2puaWY3djNqMG8wbzN3cXRtZnMwenlzOCJ9.Beichz_sLqqEBwhK2Lzf1g",

@@ -31,6 +31,8 @@ export default {
 
     if (data.fbAuthToken.indexOf('GOOGLE') === 0) {
       state.provider = 'GOOGLE';
+    } else if (data.fbAuthToken.indexOf('AUTH0') === 0) {
+      state.provider = 'AUTH0';
     } else {
       state.provider = 'FACEBOOK';
     }

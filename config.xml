@@ -80,6 +80,16 @@
         <host name="testurbansketch-1553391649661.firebaseapp.com" scheme="https">
             <path url="/__/auth/callback" />
         </host>
+
+        <host name="urbansketchstage.page.link" scheme="https" />
+        <host name="urban-sketchers--1525563205684.firebaseapp.com" scheme="https">
+            <path url="/__/auth/callback" />
+        </host>
+
+        <host name="urbansketchproduction.page.link" scheme="https" />
+        <host name="urban-sketch-app-production.firebaseapp.com" scheme="https">
+            <path url="/__/auth/callback" />
+        </host>
     </universal-links>
     <preference name="AndroidLaunchMode" value="singleTask" />
     <preference name="android-minSdkVersion" value="19" />
