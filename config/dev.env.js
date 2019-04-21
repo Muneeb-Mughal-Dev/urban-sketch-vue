@@ -1,7 +1,4 @@
 'use strict'
-const merge = require('webpack-merge')
-const prodEnv = require('./prod.env')
-
 module.exports = merge(prodEnv, {
   NODE_ENV: '"dev"',
   PLATFORM_ENV: '"web"',
@@ -9,6 +6,10 @@ module.exports = merge(prodEnv, {
   PACKAGE_ID: '"io.urbansketch.app"',
   API_BASE_URL: '"https://r10oeuw8q2.execute-api.us-east-1.amazonaws.com/dev/"',
   API_SEARCH_URL: '"https://4o5zozgs6f.execute-api.us-east-1.amazonaws.com/prod"',
+  MAIL_SUPPORT : '"contact@urbansketch.io"',
+  DEFAULT: `{
+    location: {longitude: -79.416300, latitude: 43.700110}
+  }`,
   FACEBOOK: `{
     appId: "1633434670093801"
   }`,
@@ -29,7 +30,7 @@ module.exports = merge(prodEnv, {
   }`,
   MAPBOX: `{
     accessToken: "pk.eyJ1IjoibmFkaXIwMDIiLCJhIjoiY2puaWY3djNqMG8wbzN3cXRtZnMwenlzOCJ9.Beichz_sLqqEBwhK2Lzf1g",
-    defaultStyle: "mapbox://styles/nadir002/cjtgkexnk07bq1flccv5s5j5e"
+    defaultStyle: "mapbox://styles/nadir002/cjup7flhs4n2m1ft4izlcnsy3"
   }`,
   AWS: `{
     urlPreSigned: 'https://r10oeuw8q2.execute-api.us-east-1.amazonaws.com/dev/presignedurl',

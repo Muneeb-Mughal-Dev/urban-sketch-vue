@@ -35,7 +35,10 @@ $ npm run build-cordova-prod
 $ cordova platform add <ios | android>
 
 #Run the app
-$ npm run <ios | android>
+$ cordova build <ios | android>
+
+#Run the app
+$ cordova run <ios | android>
 
 # Run with editor
 $ open -a Xcode platforms/ios

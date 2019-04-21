@@ -83,4 +83,7 @@
     </universal-links>
     <preference name="AndroidLaunchMode" value="singleTask" />
     <preference name="android-minSdkVersion" value="19" />
+    <preference name="android-windowSoftInputMode" value="stateVisible|adjustResize"></preference>
+    <preference name="fullscreen" value="false"></preference>
+    <preference name="android-fitsSystemWindows" value="true" />
 </widget>

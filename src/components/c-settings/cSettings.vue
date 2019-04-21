@@ -27,6 +27,7 @@
                 <li class="list-group-item" @click="changeRoute('support')">Support</li>
                 <li class="list-group-item" @click="changeRoute('about')">About Urban Sketch</li>
                 <li class="list-group-item" @click="changeRoute('tutorial/1')">Tutorial</li>
+                <li class="list-group-item" @click="changeRoute('forgotPassword')">Forgot password</li>
                 <!-- <li class="list-group-item" >Delete Account</li> -->
               </ul>
             </div>

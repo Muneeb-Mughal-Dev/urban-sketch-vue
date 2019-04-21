@@ -9,13 +9,17 @@
       <div class="sidebar-wrapper-header2-title">
         <span class="tc-green">My Profile</span>
       </div>
+
       <a class="btn btn-sm btn-close-sidebar" href="#/">
         <i class="fas fa-times fs-lg"></i>
+      </a>
+      <a class="btn btn-sm btn-close-sidebar" @click="goToUpdateProfile">
+        <i class="fas fa-cog fs-lg"></i>
       </a>
     </div>
     <div class="card hovercard">
       <div class="info">
-        <div class="cardheader" :style="`background-image: url(${backgroundHeader});`">
+        <div class="cardheader" :style="getBackgroundUrl(sketchFirst.url)"  @click="goToSidePanel(sketchFirst)">
         </div>
         <div class="container avatar">
           <div class="row">
@@ -120,12 +124,17 @@
     data() {
       return {
         isActiveMenuAccount: false,
-        backgroundHeader: '/static/images/cover-photo.png',
-        sketchIdDeleteSelected: ''
+        sketchFirst: { url: '"11"'},
+        backgroundHeader: '"/static/images/cover-photo.png"',
+        sketchIdDeleteSelected: '',
+        activeColor: 'red',
+        fontSize: 30
       };
     },
     mounted() {},
     created() {
+      this.onRefresh();
+
       setTimeout(() => {
         this.setLeftSliderName({name: 'currentProfile'});
       }, 100);
@@ -148,6 +157,13 @@
         deleteSketchAction: "sketchModule/deleteSketch",
         getCurrentUser: "authModule/getCurrentUser"
       }),
+
+      onRefresh() {
+        if (this.sketches && this.sketches.length) {
+          // this.backgroundHeader = '"' + this.sketches[0].url + '"';
+          this.sketchFirst = this.sketches[0];
+        }
+      },
 
       showModalDeleteSketch(data) {
         this.sketchIdDeleteSelected = data.id;
@@ -191,13 +207,19 @@
       },
       closeSlideLeft() {
         window.location = "#/";
+      },
+      goToSidePanel(data) {
+        if (data && data.id) {
+          window.location = `#/sidePanel/${data.id}`;
+        }
+      },
+      getBackgroundUrl(url) {
+        return { 'background-image': 'url("' + url + '")' }
       }
     },
     watch: {
       sketches: function(newVal, oldVal) {
-        if (newVal && newVal.length) {
-          this.backgroundHeader = newVal[0].url;
-        }
+        this.onRefresh()
       }
     }
   };
@@ -311,6 +333,7 @@
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
+    cursor: pointer;
   }
 
   .btn-delete-sketch {

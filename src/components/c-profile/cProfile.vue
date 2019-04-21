@@ -92,7 +92,7 @@
     name: "c-profile",
     data() {
       return {
-        backgroundHeader: '/static/images/cover-photo.png',
+        backgroundHeader: '"/static/images/cover-photo.png"',
         user: {},
         isFollowing: false,
         followingUserId: ''
@@ -121,7 +121,7 @@
       }),
 
       onRefresh() {
-        this.backgroundHeader = '/static/images/cover-photo.png';
+        this.backgroundHeader = '"/static/images/cover-photo.png"';
         this.followingUserId = this.$route.params.userId;
 
         this.getUserInfo({
@@ -131,7 +131,7 @@
             this.user = data;
             this.$emit("setProfileName", data.name);
             if (data.sketches && data.sketches.length) {
-              this.backgroundHeader = data.sketches[0].url;
+              this.backgroundHeader = '"' + data.sketches[0].url + '"';
             }
 
             if (this.isLoggedIn)

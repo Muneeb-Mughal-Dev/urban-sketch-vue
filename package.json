@@ -115,10 +115,7 @@
       "cordova-universal-links-plugin": {},
       "cordova-plugin-browsertab": {},
       "cordova-plugin-customurlscheme": {
-        "URL_SCHEME": "io.urbansketch.app",
-        "ANDROID_SCHEME": "io.urbansketch.app",
-        "ANDROID_HOST": "tamphan2.auth0.com",
-        "ANDROID_PATHPREFIX": "/cordova/io.urbansketch.app/callback"
+        "URL_SCHEME": "io.urbansketch.app"
       },
       "cordova-plugin-safariviewcontroller": {}
     },
