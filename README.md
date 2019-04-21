@@ -14,6 +14,12 @@ $ npm run dev
 $ npm run build
 # build for production
 $ npm run build-prod
+
+# deploy to stage
+$ ./deploy.sh
+
+# deploy to production
+$ ./deployProd.sh
 ```
 
 ## Build Cordova
@@ -63,4 +69,9 @@ $ npm start
 $ npm run generate
 # generate static project for production
 $ npm run generate-prod
+
+# deploy the dashboard to the s3 bucket
+$ ./deploy.sh
+
 ```
+
