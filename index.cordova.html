@@ -33,6 +33,17 @@
         StatusBar.hide();
       }
     }
+
+    // fix keyboard overlaps input
+    function scrollToActiveElement() {
+      if (document.activeElement && document.activeElement.scrollIntoViewIfNeeded) {
+        document.activeElement.scrollIntoViewIfNeeded();
+      }
+    }
+    window.addEventListener("resize", () => {
+      setTimeout(scrollToActiveElement, 200)
+      setTimeout(scrollToActiveElement, 1000) // just in case browser is slow
+    }, false)
   </script>
 </head>
 

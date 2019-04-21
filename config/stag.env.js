@@ -30,7 +30,7 @@ module.exports = {
   }`,
   MAPBOX: `{
     accessToken: "pk.eyJ1IjoibmFkaXIwMDIiLCJhIjoiY2puaWY3djNqMG8wbzN3cXRtZnMwenlzOCJ9.Beichz_sLqqEBwhK2Lzf1g",
-    defaultStyle: "mapbox://styles/mapbox/light-v9"
+    defaultStyle: "mapbox://styles/nadir002/cjup7flhs4n2m1ft4izlcnsy3"
   }`,
   AWS: `{
     urlPreSigned: 'https://r10oeuw8q2.execute-api.us-east-1.amazonaws.com/dev/presignedurl',

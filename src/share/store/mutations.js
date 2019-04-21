@@ -4,7 +4,7 @@ import Logger from '../../utils/logger'
 export default {
   // payload = { type, data }
   [types.SET_IS_MOBILE_SIZE](state, payload) {
-    Logger.log(payload);
+    // Logger.log(payload);
     state.isMobileSize = payload.data;
   },
   [types.BEGIN_LOADING](state, payload) {
