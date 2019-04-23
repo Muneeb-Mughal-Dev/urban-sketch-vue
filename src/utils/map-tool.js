@@ -107,8 +107,8 @@ const MapTool = {
         source: "pinsurban",
         filter: ["==", "cluster", true],
         layout: {
-          "icon-image": "urban-sketch-clusters",
-          "icon-size": 1,
+          "icon-image": "urban-sketch-clusters-2",
+          "icon-size": 0.1,
           "icon-allow-overlap": true
         }
       });
