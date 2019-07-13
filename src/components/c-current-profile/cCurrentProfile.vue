@@ -76,10 +76,13 @@
           <div class="row">
             <div class="gallery-item col-sm-6 pb-3" v-for="(item, index) in sketches" :key="index">
               <a class="btn-delete-sketch" @click="showModalDeleteSketch(item)">
-                <i class="fas fa-times fa-2x tc-green"></i>
+                <i class="fas fa-times tc-green"></i>
+              </a>
+              <a class="btn-edit-sketch" @click="goToEditSketch(item)">
+                <i class="fas fa-cog tc-green"></i>
               </a>
 
-              <a class="gallery-item-link" :href="`#/upload/${item.id}`">
+              <a class="gallery-item-link" @click="goToEditSketch(item)">
                 <img class="gallery-item-img rounded float-left img-thumbnail" :src="item.url">
               </a>
             </div>
@@ -197,6 +200,9 @@
 
       goToUpdateProfile() {
         window.location = "#/updateCurrentProfile";
+      },
+      goToEditSketch(item) {
+        window.location = `#/upload/${item.id}`;
       },
       goToAccountMenu() {
         if (this.isMobileSize) {
@@ -341,6 +347,11 @@
     right: 1.5rem;
     top: 0.5rem;
   }
+  .btn-edit-sketch {
+    position: absolute;
+    right: 2.5rem;
+    top: 0.5rem;
+  }
 
   .gallery-item-img {
     min-height: 70px;
@@ -440,6 +451,9 @@
     }
 
     .btn-delete-sketch i {
+      font-size: 1em;
+    }
+    .btn-edit-sketch i {
       font-size: 1em;
     }
   }
