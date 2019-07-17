@@ -176,8 +176,10 @@ const MapTool = {
             el.id = `pin-${id}`
             el.className = markerConfig.class;
 
-            el.addEventListener('click', () => {
-              markerConfig.event(el, id);
+            el.addEventListener('click', function() {
+              var elId = this.id.replace('pin-', '');
+              var elMarker = this;
+              markerConfig.event(elMarker, elId);
             });
 
             marker = markers[id] = new mapboxgl.Marker({
